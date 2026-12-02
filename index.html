@@ -507,8 +507,10 @@
     }
   })();
 </script>
+<script src="/assets/dash/motion.js"></script>
 <script type="module">
-  import { animate, stagger, hover, inView, scroll } from "https://cdn.jsdelivr.net/npm/motion@14.14.0/+esm";
+  // Self-hosted Motion 14.14.0 (same file as the dashboards), no third-party CDN.
+  const { animate, stagger, hover, inView, scroll } = window.Motion;
 
   const root = document.documentElement;
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
