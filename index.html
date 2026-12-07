@@ -13,6 +13,9 @@
 <meta name="author" content="Stef With">
 <meta name="theme-color" content="#05060a">
 <link rel="canonical" href="https://stephanewith.com/">
+<link rel="alternate" hreflang="en" href="https://stephanewith.com/">
+<link rel="alternate" hreflang="fr" href="https://stephanewith.com/fr/">
+<link rel="alternate" hreflang="x-default" href="https://stephanewith.com/">
 
 <!-- Favicon (uses your existing favicon.svg) -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -275,6 +278,10 @@
     .grain{opacity:.35}
   }
   @media (max-width:520px){.bottom{justify-content:flex-start}}
+  .top .est{margin-left:auto}
+  @media (max-width:560px){.top{flex-wrap:wrap;align-items:center}.top .est{order:3;width:100%;margin:.6rem 0 0}}
+  .lang{color:var(--ink);text-decoration:none;margin-left:1.2em;padding:.2em .55em;border:1px solid var(--line);border-radius:100px;transition:border-color .2s ease,color .2s ease}
+  .lang:hover,.lang:focus-visible{border-color:#38e8ff;color:#fff;outline:none}
 </style>
 </head>
 <body>
@@ -285,7 +292,7 @@
   <div class="wrap">
     <header class="top">
       <span><span class="dot"></span>Coogee, Sydney</span>
-      <span>est. somewhere in France</span>
+      <span class="est">est. somewhere in France</span><a class="lang" href="/fr/" hreflang="fr" lang="fr" aria-label="Version française">FR</a>
     </header>
 
     <main>
