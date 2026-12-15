@@ -24,6 +24,19 @@ const D = AEI_DATA.countries;
 // small markets can drop below the publish threshold (Iceland's marketing content in this release)
 const DC = D.filter(function(c){ return c.content != null && c.exec_ratio != null; });
 const Changes = window.AEIChanges(React);
+const UI = window.AEIUI(React);
+function countryOptions(skip){
+  return BY_NAME.filter(function(c){ return c.code !== skip; }).map(function(c){
+    return { value:c.code, label:c.name, meta:c.code, icon:h(Flag, { code:c.code, size:18 }) };
+  });
+}
+function AdoptionBoard(){
+  const rows = function(k){ return D.map(function(c){ return { id:c.code, name:c.name, score:c[k], icon:h(Flag, { code:c.code, size:18 }) }; }); };
+  return h(UI.Leaderboard, { title:'Adoption ranking', collapsed:10,
+    description:'Adoption index: usage ÷ working-age population share. Arrows show places moved since May; switch to May to watch the order change.',
+    format:function(v){ return v.toFixed(2)+'×'; },
+    periods:[{ id:'oct', label:'October', rows:rows('usage_index') }, { id:'may', label:'May', rows:rows('usage_index_prev') }] });
+}
 const G = AEI_DATA.meta.global || { auto:48.62, aug:51.38 };
 const BY_NAME = D.slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
 
@@ -286,16 +299,10 @@ function MixSection(){
     h('p', { className:'eyebrow' }, '03 · The marketing work mix'),
     h('h2', null, 'What AI-assisted marketing actually produces'),
     h('p', { className:'sub' }, 'For any market, the breakdown of marketing-relevant output types. Pick a market, then optionally a second one to compare head-to-head. Across Europe, email is by far the largest marketing output, followed by planning and strategy; images and slides now outrank marketing copy.'),
-    h('div', { className:'pickers' },
-      h('label', { className:'picker' },
-        h('span', null, 'Market'),
-        h('span', { className:'selectwrap' }, h(Flag, { code:sel, size:18 }),
-          h('select', { value:sel, onChange:function(e){ setSel(e.target.value); } }, opts(null)))),
-      h('label', { className:'picker' },
-        h('span', null, 'Compare with'),
-        h('span', { className:'selectwrap' }, cm ? h(Flag, { code:cm.code, size:18 }) : h('span', { className:'flagph' }),
-          h('select', { value:cmpSel, onChange:function(e){ setCmp(e.target.value); } },
-            h('option', { value:'' }, 'No comparison'), opts(sel))))),
+    h('div', { className:'pickers pickers--cbx' },
+      h(UI.Combobox, { label:'Market', value:sel, options:countryOptions(null), placeholder:'Search markets', onChange:setSel }),
+      h(UI.Combobox, { label:'Compare with', value:cmpSel, placeholder:'Search markets',
+        options:[{ value:'', label:'No comparison' }].concat(countryOptions(sel)), onChange:setCmp })),
     h('div', { className:'card' },
       cm && h('div', { className:'mixkey' },
         h('b', null, h('span', { className:'sw', style:{ background:C.cyan } }), country.name),
@@ -325,9 +332,10 @@ function ScatterDot(props){
 }
 
 function AutoStrip(){
-  const lo = 40, hi = 51;
-  const pos = function(v){ return (v - lo) / (hi - lo) * 100; };
   const rows = D.slice().sort(function(a,b){ return a.auto - b.auto; });
+  // scale from the data so a new release can't push dots off the track
+  const lo = Math.floor(Math.min(rows[0].auto, G.auto) - 1), hi = Math.ceil(Math.max(rows[rows.length-1].auto, G.auto) + 1);
+  const pos = function(v){ return (v - lo) / (hi - lo) * 100; };
   const minR = rows[0], maxR = rows[rows.length-1];
   const above = rows.filter(function(r){ return r.auto > G.auto; });
   return h('div', { className:'strip' },
@@ -344,7 +352,7 @@ function AutoStrip(){
         return h('span', { key:'l'+i, className:'striplabel', style:{ left:pos(r.auto)+'%', transform: i ? 'translateX(-100%)' : 'none' } },
           r.name + ' ' + r.auto.toFixed(1) + '%');
       })),
-    h('div', { className:'stripticks' }, [40,42,44,46,48,50].map(function(t){
+    h('div', { className:'stripticks' }, (function(){ const t=[]; for (let v=Math.ceil(lo/2)*2; v<=hi; v+=2) t.push(v); return t; })().map(function(t){
       return h('span', { key:t, style:{ left:pos(t)+'%' } }, t + '%');
     })),
     h('p', { className:'note', style:{ marginTop:'1.6rem' } },
@@ -368,7 +376,7 @@ function AdoptionSection(){
       h(ResponsiveContainer, { width:'100%', height: narrow ? 340 : 420 },
         h(ScatterChart, { margin:{ left:0, right:24, top:10, bottom:24 } },
           h(CartesianGrid, { stroke:'rgba(255,255,255,.06)' }),
-          h(XAxis, { type:'number', dataKey:'usage_index', name:'Adoption index', scale:'log', domain:[0.7, 5.5], ticks:[1,2,3,4,5],
+          h(XAxis, { type:'number', dataKey:'usage_index', name:'Adoption index', scale:'log', domain:[0.7, 7], ticks:[1,2,3,4,5],
             tickLine:false, axisLine:{ stroke:C.line }, tickFormatter:function(v){ return v+'×'; },
             label:{ value:'Adoption index (log scale)', position:'bottom', offset:8, fill:C.inkSoft, fontSize:12, fontFamily:MONO } }),
           h(YAxis, { type:'number', dataKey:'software', name:'Software development', domain:[6, 17], ticks:[7,9,11,13,15,17], width:44,
@@ -416,7 +424,7 @@ function Hero(){
 function App(){
   return h('div', { className:'wrap' },
     h(Hero),
-    h('div', { className:'block', id:'changes' }, h(Changes, AEI_CHANGES)),
+    h('div', { className:'block', id:'changes' }, h(Changes, AEI_CHANGES, h(AdoptionBoard))),
     h(ContentSection),
     h(RatioSection),
     h(MixSection),

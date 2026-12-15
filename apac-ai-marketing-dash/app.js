@@ -3870,35 +3870,10 @@
         ),
         h(
           "div",
-          { style: { display: "flex", gap: 6, flexWrap: "wrap" } },
-          MARKETS.map(function (a) {
-            return h(
-              "button",
-              {
-                key: a.id,
-                onClick: function () {
-                  setSelected(a.id);
-                },
-                style: {
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: 12,
-                  padding: "5px 9px",
-                  borderRadius: 8,
-                  cursor: "pointer",
-                  border: "1px solid " + (a.id === m.id ? C.ink : C.line),
-                  background: a.id === m.id ? C.ink : C.panel,
-                  color: a.id === m.id ? C.onInk : C.muted,
-                  transition: "all .15s ease",
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 5,
-                },
-              },
-              h(CircleFlag, { id: a.id, size: 13 }),
-              " ",
-              a.id,
-            );
-          }),
+          { style: { display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(min(240px,100%),1fr))", gap: 12, maxWidth: 620 } },
+          h(UI.Combobox, { label: "Market", value: m.id, options: marketOptions(null), placeholder: "Search markets", onChange: function (v) { setSelected(v); } }),
+          h(UI.Combobox, { label: "Compare with", value: cmpId || "", placeholder: "Search markets",
+            options: [{ value: "", label: "No comparison" }].concat(marketOptions(m.id)), onChange: function (v) { setCmp(v || null); } }),
         ),
       ),
       /* top stat row */
@@ -3959,80 +3934,7 @@
               ? "Marketing profile: head to head"
               : "Marketing profile vs global",
           ),
-          h(
-            "div",
-            {
-              style: {
-                display: "flex",
-                alignItems: "center",
-                gap: 5,
-                flexWrap: "wrap",
-              },
-            },
-            h(
-              "span",
-              {
-                style: {
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: 11,
-                  letterSpacing: "0.08em",
-                  textTransform: "uppercase",
-                  color: C.muted,
-                  marginRight: 3,
-                },
-              },
-              "Compare with",
-            ),
-            h(
-              "button",
-              {
-                onClick: function () {
-                  setCmp(null);
-                },
-                "aria-pressed": !cm,
-                style: {
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: 11,
-                  padding: "4px 8px",
-                  borderRadius: 7,
-                  cursor: "pointer",
-                  border: "1px solid " + (!cm ? C.ink : C.line),
-                  background: !cm ? C.ink : C.panel,
-                  color: !cm ? C.onInk : C.muted,
-                },
-              },
-              "OFF",
-            ),
-            MARKETS.filter(function (a) {
-              return a.id !== m.id;
-            }).map(function (a) {
-              var on = cmpId === a.id;
-              return h(
-                "button",
-                {
-                  key: a.id,
-                  title: a.name,
-                  "aria-label": "Compare with " + a.name,
-                  "aria-pressed": on,
-                  onClick: function () {
-                    setCmp(on ? null : a.id);
-                  },
-                  style: {
-                    padding: 3,
-                    borderRadius: "50%",
-                    cursor: "pointer",
-                    border:
-                      "2px solid " +
-                      (on ? CLUSTER_COLOR[clusterOf(a)] : "transparent"),
-                    background: "transparent",
-                    lineHeight: 0,
-                    opacity: on ? 1 : 0.65,
-                  },
-                },
-                h(CircleFlag, { id: a.id, size: 16 }),
-              );
-            }),
-          ),
+          null,
         ),
         h(
           "div",
@@ -4286,6 +4188,18 @@
   };
 
   var ChangesSection = window.AEIChanges(React);
+  var UI = window.AEIUI(React);
+  function marketOptions(skip) {
+    return MARKETS.filter(function (a) { return a.id !== skip; }).slice().sort(function (a, b) { return a.name.localeCompare(b.name); })
+      .map(function (a) { return { value: a.id, label: a.name, meta: a.id, icon: h(CircleFlag, { id: a.id, size: 18 }) }; });
+  }
+  function AdoptionBoard() {
+    var rows = function (k) { return MARKETS.map(function (a) { return { id: a.id, name: a.name, score: a[k], icon: h(CircleFlag, { id: a.id, size: 18 }) }; }); };
+    return h(UI.Leaderboard, { title: "Adoption ranking", collapsed: 8,
+      description: "Adoption index: usage \u00F7 working-age population share. Arrows show places moved since May; switch to May to watch the order change.",
+      format: function (v) { return fmt(v, 2) + "\u00D7"; },
+      periods: [{ id: "oct", label: "October", rows: rows("usageIdx") }, { id: "may", label: "May", rows: rows("usageIdxApr") }] });
+  }
 
   function App() {
     var initial = readHash();
@@ -4459,7 +4373,7 @@
           },
         },
         tab === "overview" && h(OverviewSection, { goToMarket: goToMarket }),
-        tab === "changes" && h(ChangesSection, CHANGES),
+        tab === "changes" && h(ChangesSection, CHANGES, h(AdoptionBoard, null)),
         tab === "roles" && h(AutomationSection, null),
         tab === "output" && h(OutputSection, { goToMarket: goToMarket }),
         tab === "markets" &&

@@ -118,6 +118,7 @@
         h("div", { className: "chg-grid" }, props.items.map(function (it, i) {
           return h(Card, { key: i, item: it, months: props.months });
         })),
+        props.children,
         props.note && h("p", { className: "chg-note" }, props.note));
     };
   };

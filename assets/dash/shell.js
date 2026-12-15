@@ -13,8 +13,34 @@
     '<a href="/apac-ai-marketing-dash/"' + (region === "apac" ? ' aria-current="page"' : "") + ">APAC</a>" +
     '<a href="/eu-ai-marketing-dash/"' + (region === "eu" ? ' aria-current="page"' : "") + ">Europe</a>" +
     "</span>" +
-    (article ? '<a class="dk-read" href="' + article + '"><span class="long">Read the findings</span><span class="short">Findings</span><span class="arr" aria-hidden="true">&rarr;</span></a>' : "");
+    '<span class="dk-right">' +
+    '<button type="button" class="dk-copy"><span class="lbl">Copy link</span><span class="dk-sr" aria-live="polite"></span></button>' +
+    (article ? '<a class="dk-read" href="' + article + '"><span class="long">Read the findings</span><span class="short">Findings</span><span class="arr" aria-hidden="true">&rarr;</span></a>' : "") +
+    "</span>";
   body.insertBefore(nav, body.firstChild);
+
+  /* Copy link: copies the current URL, which keeps the open tab and market (#markets/JPN).
+     Adapted from UI Stacks "Copy button" (MIT, (c) Meya Lab Studio). */
+  var copyBtn = nav.querySelector(".dk-copy"), lbl = copyBtn.querySelector(".lbl"), live = copyBtn.querySelector(".dk-sr"), t;
+  function done(ok) {
+    lbl.textContent = ok ? "Copied" : "Couldn\u2019t copy";
+    copyBtn.classList.toggle("is-done", ok);
+    live.textContent = ok ? "Link copied" : "";
+    clearTimeout(t);
+    t = setTimeout(function () { lbl.textContent = "Copy link"; copyBtn.classList.remove("is-done"); live.textContent = ""; }, 2000);
+  }
+  copyBtn.addEventListener("click", function () {
+    var url = location.href;
+    var fallback = function () {
+      var ta = document.createElement("textarea");
+      ta.value = url; ta.setAttribute("readonly", ""); ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      var ok = false; try { ok = document.execCommand("copy"); } catch (e) {}
+      document.body.removeChild(ta); done(ok);
+    };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(function () { done(true); }, fallback);
+    else fallback();
+  });
 
   var M = window.Motion;
   if (!M) return;
