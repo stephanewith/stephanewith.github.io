@@ -1,5 +1,5 @@
 /* =============================================================================
- * How Europe markets with Claude: 33 markets, Anthropic Economic Index (May 2026)
+ * How Europe markets with Claude: 33 markets, Anthropic Economic Index (October 2026)
  * Stack: React 18 + Recharts + D3 + topojson, all vendored (no CDN at runtime).
  * No JSX: h() alias for React.createElement, same convention as the APAC view.
  * Visual tokens match stephanewith.com (see /assets/dash/shell.css).
@@ -21,6 +21,9 @@ const C = {
 };
 const CLUST_COLOR = { 'Western':C.western, 'Nordic':C.nordic, 'Southern':C.southern, 'Central/Eastern':C.eastern };
 const D = AEI_DATA.countries;
+// small markets can drop below the publish threshold (Iceland's marketing content in this release)
+const DC = D.filter(function(c){ return c.content != null && c.exec_ratio != null; });
+const Changes = window.AEIChanges(React);
 const G = AEI_DATA.meta.global || { auto:48.62, aug:51.38 };
 const BY_NAME = D.slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
 
@@ -70,14 +73,14 @@ function ratioLegend(){
 
 // ===== 1. Marketing content output =====
 function ContentSection(){
-  const rows = useMemo(function(){ return D.slice().sort(function(a,b){ return b.content-a.content; }); }, []);
+  const rows = useMemo(function(){ return DC.slice().sort(function(a,b){ return b.content-a.content; }); }, []);
   const max = Math.ceil(rows[0].content);
   return h('section', { className:'block', id:'content' },
     h('p', { className:'eyebrow' }, '01 · Marketing content output'),
     h('h2', null, 'Where marketing content gets made'),
-    h('p', { className:'sub' }, 'Share of each market’s Claude conversations whose main output is marketing or social content. These are small slices of total usage, so the relative lean is what matters: Ukraine, Cyprus and Malta produce the most marketing content, the Nordics and Luxembourg the least. Most markets softened slightly in May; Cyprus rose 1.0pt in a single month.'),
+    h('p', { className:'sub' }, 'Share of each market’s Claude conversations whose main output is marketing or social content. These are small slices of total usage, so the relative lean is what matters: Ukraine, Malta and Poland produce the most marketing content, the Nordics and Switzerland the least. The share fell in almost every market since May; Cyprus and Malta dropped the most.'),
     regionLegend('Bar colour = region'),
-    h('p', { className:'note' }, '▲ / ▼ = change in share vs April 2026, in percentage points'),
+    h('p', { className:'note' }, '▲ / ▼ = change in share vs May 2026, in percentage points'),
     h('div', { className:'card' },
       h(ResponsiveContainer, { width:'100%', height:rows.length*28+30 },
         h(BarChart, { data:rows, layout:'vertical', margin:{ left:8, right:88, top:0, bottom:0 } },
@@ -129,7 +132,7 @@ function EuroMap(){
 
   const byIso = useMemo(function(){
     const m = {};
-    D.forEach(function(c){ if (ISO_BY_CODE[c.code]) m[ISO_BY_CODE[c.code]] = c; });
+    DC.forEach(function(c){ if (ISO_BY_CODE[c.code]) m[ISO_BY_CODE[c.code]] = c; });
     return m;
   }, []);
   const country = D.find(function(c){ return c.code === sel; });
@@ -228,13 +231,13 @@ function EuroMap(){
 
 // ===== 2. Execution vs strategy =====
 function RatioSection(){
-  const rows = useMemo(function(){ return D.slice().sort(function(a,b){ return b.exec_ratio-a.exec_ratio; }); }, []);
+  const rows = useMemo(function(){ return DC.slice().sort(function(a,b){ return b.exec_ratio-a.exec_ratio; }); }, []);
   const [all, setAll] = useState(false);
   const shown = all ? rows : rows.slice(0,5).concat([null]).concat(rows.slice(-5));
   return h('section', { className:'block', id:'ratio' },
     h('p', { className:'eyebrow' }, '02 · Execution vs strategy'),
     h('h2', null, 'Making content, or planning it?'),
-    h('p', { className:'sub' }, 'The ratio of marketing-content output to strategy-and-planning output. Above 1.0, a market uses Claude more to make marketing content than to plan it; below 1.0, the reverse. Ukraine and Malta are the most execution-led. Iceland, Luxembourg and Norway lean hardest to strategy, planning three to four times more than they produce.'),
+    h('p', { className:'sub' }, 'The ratio of marketing-content output to strategy-and-planning output. Above 1.0, a market uses Claude more to make marketing content than to plan it; below 1.0, the reverse. Since May every market plans more than it makes: Ukraine and Croatia come closest to balance, while Norway, Finland and Denmark lean hardest to strategy, planning about three times more than they produce.'),
     ratioLegend(),
     h('div', { className:'card', style:{ marginBottom:'1rem' } }, h(EuroMap)),
     h('div', { className:'card' },
@@ -282,7 +285,7 @@ function MixSection(){
   return h('section', { className:'block', id:'mix' },
     h('p', { className:'eyebrow' }, '03 · The marketing work mix'),
     h('h2', null, 'What AI-assisted marketing actually produces'),
-    h('p', { className:'sub' }, 'For any market, the breakdown of marketing-relevant output types. Pick a market, then optionally a second one to compare head-to-head. Across Europe, most marketing work is email and written content, with strategy close behind.'),
+    h('p', { className:'sub' }, 'For any market, the breakdown of marketing-relevant output types. Pick a market, then optionally a second one to compare head-to-head. Across Europe, email is by far the largest marketing output, followed by planning and strategy; images and slides now outrank marketing copy.'),
     h('div', { className:'pickers' },
       h('label', { className:'picker' },
         h('span', null, 'Market'),
@@ -303,7 +306,7 @@ function MixSection(){
           h(YAxis, { type:'category', dataKey:'label', width:isNarrow() ? 112 : 170, interval:0, tickLine:false, axisLine:false, tick:{ fontSize:12.5 } }),
           h(Tooltip, { content:h(TT, { fmt:function(v){ return v == null ? 'n/a' : v.toFixed(2)+'%'; } }), cursor:{ fill:'rgba(255,255,255,.04)' } }),
           h(Bar, { dataKey:'val', name:country.name, radius:[0,4,4,0], fill:C.cyan },
-            h(LabelList, { dataKey:'val', position:'right', fontSize:13, fill:C.ink, fontFamily:MONO, formatter:function(v){ return v.toFixed(1)+'%'; } })),
+            h(LabelList, { dataKey:'val', position:'right', fontSize:13, fill:C.ink, fontFamily:MONO, formatter:function(v){ return v == null ? 'n/a' : v.toFixed(1)+'%'; } })),
           cm && h(Bar, { dataKey:'cmp', name:cm.name, radius:[0,4,4,0],
             fill:'rgba(244,246,255,.10)', stroke:'rgba(244,246,255,.75)', strokeWidth:1.2 },
             h(LabelList, { dataKey:'cmp', position:'right', fontSize:12, fill:C.inkSoft, fontFamily:MONO, formatter:function(v){ return v==null ? '' : v.toFixed(1)+'%'; } }))
@@ -361,7 +364,7 @@ function AdoptionSection(){
       'Markets with deeper adoption spend a smaller share of their Claude conversations on software development: ' + sw[0].name + ' (' + sw[0].software.toFixed(1) + '%) and ' + sw[1].name + ' (' + sw[1].software.toFixed(1) + '%) lead on code, while the highest-adoption markets sit nearer 9%. This is a pattern across markets, not evidence of a cause.'),
     regionLegend('Dot colour = region'),
     h('div', { className:'card' },
-      h('p', { className:'cardtitle' }, 'Adoption index vs software development share · May 2026'),
+      h('p', { className:'cardtitle' }, 'Adoption index vs software development share · October 2026'),
       h(ResponsiveContainer, { width:'100%', height: narrow ? 340 : 420 },
         h(ScatterChart, { margin:{ left:0, right:24, top:10, bottom:24 } },
           h(CartesianGrid, { stroke:'rgba(255,255,255,.06)' }),
@@ -389,9 +392,9 @@ function AdoptionSection(){
 }
 
 function Hero(){
-  const byContent = D.slice().sort(function(a,b){ return b.content-a.content; });
+  const byContent = DC.slice().sort(function(a,b){ return b.content-a.content; });
   const topC = byContent[0];
-  const byRatio = D.slice().sort(function(a,b){ return b.exec_ratio-a.exec_ratio; });
+  const byRatio = DC.slice().sort(function(a,b){ return b.exec_ratio-a.exec_ratio; });
   const byAdopt = D.slice().sort(function(a,b){ return b.usage_index-a.usage_index; });
   const bySw = D.slice().sort(function(a,b){ return b.software-a.software; });
   const topA = byAdopt[0];
@@ -399,7 +402,7 @@ function Hero(){
     return h('a', { className:'stat', href:href }, h('div', { className:'n' }, n), h('div', { className:'l' }, l));
   };
   return h('div', { className:'hero' },
-    h('p', { className:'eyebrow' }, 'Anthropic Economic Index · May 2026 · 33 markets'),
+    h('p', { className:'eyebrow' }, 'Anthropic Economic Index · October 2026 · 33 markets'),
     h('h1', null, 'How ', h('span', { className:'grad' }, 'Europe'), ' markets with Claude'),
     h('p', { className:'lede' }, 'Where AI-assisted marketing content gets made, whether teams use AI to execute or to plan, what that work looks like, and how adoption, coding and automation line up across thirty-three markets.'),
     h('div', { className:'statrow' },
@@ -413,6 +416,7 @@ function Hero(){
 function App(){
   return h('div', { className:'wrap' },
     h(Hero),
+    h('div', { className:'block', id:'changes' }, h(Changes, AEI_CHANGES)),
     h(ContentSection),
     h(RatioSection),
     h(MixSection),
@@ -422,7 +426,7 @@ function App(){
         h('p', null, 'Want the story behind the numbers?'),
         h('a', { href:'/writing/ai-marketing-europe/', className:'ctabtn' }, 'Read the three findings →'),
         h('a', { href:'/apac-ai-marketing-dash/', className:'ctabtn ctabtn--ghost' }, 'See the APAC view')),
-      h('p', null, 'Source: ', h('a', { href:'https://www.anthropic.com/economic-index', target:'_blank', rel:'noopener' }, 'Anthropic Economic Index'), ', release 2026-06-26, May 2026 data, CC BY 4.0. All figures are shares of each market’s Claude.ai and Cowork conversations (Free, Pro and Max), across all 33 European markets in the dataset. Output and topic categories are inferred from conversation content. Adoption index = a market’s share of Claude usage divided by its share of working-age population (1.0 = parity). These figures describe observed Claude usage, not jobs or the labour market.'),
+      h('p', null, 'Source: ', h('a', { href:'https://www.anthropic.com/economic-index', target:'_blank', rel:'noopener' }, 'Anthropic Economic Index'), ', release 2026-10 (v1.0, December 2026), October 2026 data compared with May, CC BY 4.0. In October Anthropic began sampling chat and Cowork together, so a jump seen only in October may partly reflect that. All figures are shares of each market’s Claude.ai and Cowork conversations (Free, Pro and Max), across all 33 European markets in the dataset. Output and topic categories are inferred from conversation content. Adoption index = a market’s share of Claude usage divided by its share of working-age population (1.0 = parity). These figures describe observed Claude usage, not jobs or the labour market.'),
       h('p', { style:{ marginTop:'.6rem' } }, 'Built by ', h('a', { href:'/' }, 'Stef With'), ' · stephanewith.com'))
   );
 }
