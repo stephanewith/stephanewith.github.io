@@ -302,6 +302,9 @@
   .peek img{display:block;width:100%;height:auto;transition:transform .5s var(--ease-out)}
   .peek:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px}
   @media (hover:hover) and (pointer:fine){.peek:hover img{transform:scale(1.03)}}
+  .card-body{align-self:center}
+  @media (min-width:821px){.card--wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:clamp(1.6rem,3.5vw,2.6rem)}
+    .card--wide .peek{margin:calc(-1*clamp(1.4rem,3vw,2.2rem));margin-right:0;border-bottom:0;border-right:1px solid var(--line)}.card--wide .peek img{height:100%;object-fit:cover}}
   .card h3{margin-top:1rem;font-size:clamp(1.45rem,3vw,1.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
   .stat-label{margin-top:.9rem;color:var(--ink-soft);font-size:1rem;line-height:1.5;max-width:38ch}
   .stat{color:var(--cyan);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -408,8 +411,20 @@
     <section class="sec" id="work">
       <div class="eyebrow reveal">// see for yourself</div>
       <h2 class="h2 reveal">Most people talk about AI. <span class="grad">I'd rather show you.</span></h2>
-      <p class="lede reveal">I built two interactive dashboards on how Claude is used for marketing work, market by market. Each one comes with a short write-up of what I'd do with it.</p>
+      <p class="lede reveal">I built a 3D vault you can pull apart to see how AI agents attack, and two dashboards on how Claude is used for marketing work. Each dashboard comes with a short write-up of what I'd do with it.</p>
       <div class="cards">
+        <article class="card card--wide reveal">
+          <a class="peek" href="/agent-attack-vault/" aria-label="Open the vault: how AI agents break in"><img src="/assets/work/vault.webp" alt="A 3D steel vault pulled apart into five layers, with a leaked key in red on the first" width="1200" height="720" loading="lazy" decoding="async"></a>
+          <div class="card-body">
+            <div class="card-tag"><span>AI security</span><span>Interactive 3D</span></div>
+            <h3>How AI agents break in, and how you stop them.</h3>
+            <p class="stat-label"><b class="stat"><span class="num" data-to="5">5</span> minutes</b> from searching public code to taking data from a vault, in one case Microsoft saw</p>
+            <div class="card-links">
+              <a class="btn primary" href="/agent-attack-vault/">Open the vault <span class="arr">&rarr;</span></a>
+              <a class="btn" href="/agent-attack-vault/#script">Read the script</a>
+            </div>
+          </div>
+        </article>
         <article class="card reveal">
           <a class="peek" href="/apac-ai-marketing-dash/" aria-label="Open the dashboard: Asia-Pacific"><img src="/assets/work/dash-apac.webp" alt="APAC dashboard: 18 markets placed by adoption and content-creation share" width="1040" height="560" loading="lazy" decoding="async"></a>
           <div class="card-tag"><span>Asia-Pacific</span><span>18 markets</span></div>
@@ -431,14 +446,14 @@
           </div>
         </article>
       </div>
-      <p class="source reveal">Data: Anthropic Economic Index, October 2026</p>
+      <p class="source reveal">Vault: Microsoft Threat Intelligence, November 2026. Dashboards: Anthropic Economic Index, October 2026</p>
     </section>
 
     <section class="sec" id="selected-work">
       <div class="eyebrow reveal">// selected work</div>
       <h2 class="h2 reveal">Built for <span class="grad">a real team.</span></h2>
       <article class="project reveal">
-        <a class="shot" href="https://theinclusioncircle.org.au" target="_blank" rel="noopener" aria-label="Visit The Inclusion Circle website (opens in a new tab)">
+        <a class="shot" href="https://theinclusioncircle.org.au" target="_blank" rel="noopener" aria-label="theinclusioncircle.org.au: visit The Inclusion Circle website (opens in a new tab)">
           <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>theinclusioncircle.org.au</span></div>
           <img src="/assets/work/inclusion-circle.jpg" srcset="/assets/work/inclusion-circle-800.webp 800w, /assets/work/inclusion-circle-1600.webp 1600w" sizes="(max-width:820px) 90vw, 560px" alt="The Inclusion Circle homepage: a network to advance diversity, equity and inclusion in Australian workplaces" width="1600" height="1000" loading="lazy" decoding="async">
         </a>

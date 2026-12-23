@@ -302,6 +302,9 @@
   .peek img{display:block;width:100%;height:auto;transition:transform .5s var(--ease-out)}
   .peek:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px}
   @media (hover:hover) and (pointer:fine){.peek:hover img{transform:scale(1.03)}}
+  .card-body{align-self:center}
+  @media (min-width:821px){.card--wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:clamp(1.6rem,3.5vw,2.6rem)}
+    .card--wide .peek{margin:calc(-1*clamp(1.4rem,3vw,2.2rem));margin-right:0;border-bottom:0;border-right:1px solid var(--line)}.card--wide .peek img{height:100%;object-fit:cover}}
   .card h3{margin-top:1rem;font-size:clamp(1.45rem,3vw,1.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
   .stat-label{margin-top:.9rem;color:var(--ink-soft);font-size:1rem;line-height:1.5;max-width:38ch}
   .stat{color:var(--cyan);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -408,8 +411,20 @@
     <section class="sec" id="work">
       <div class="eyebrow reveal">// à vous de voir</div>
       <h2 class="h2 reveal">Tout le monde parle de l'IA. <span class="grad">Moi, je préfère vous montrer.</span></h2>
-      <p class="lede reveal">J'ai créé deux tableaux de bord interactifs qui montrent comment Claude est utilisé pour le marketing, marché par marché. Chacun s'accompagne d'une courte étude. Le tout est en anglais.</p>
+      <p class="lede reveal">J'ai créé un coffre-fort en 3D à démonter pour voir comment les agents IA attaquent, et deux tableaux de bord sur l'usage de Claude pour le marketing. Chaque tableau de bord s'accompagne d'une courte étude. Le tout est en anglais.</p>
       <div class="cards">
+        <article class="card card--wide reveal">
+          <a class="peek" href="/agent-attack-vault/" aria-label="Ouvrir le coffre-fort&nbsp;: comment les agents IA s'introduisent"><img src="/assets/work/vault.webp" alt="Un coffre-fort en acier en 3D, démonté en cinq couches, avec une clé divulguée en rouge sur la première" width="1200" height="720" loading="lazy" decoding="async"></a>
+          <div class="card-body">
+            <div class="card-tag"><span>Sécurité IA</span><span>3D interactive</span></div>
+            <h3>Comment les agents IA s'introduisent, et comment les arrêter.</h3>
+            <p class="stat-label"><b class="stat"><span class="num" data-to="5">5</span> minutes</b> entre la recherche d'une clé dans du code public et le vol de données dans un coffre-fort numérique, dans un cas observé par Microsoft</p>
+            <div class="card-links">
+              <a class="btn primary" href="/agent-attack-vault/">Ouvrir le coffre-fort <span class="arr">&rarr;</span></a>
+              <a class="btn" href="/agent-attack-vault/#script">Lire le script</a>
+            </div>
+          </div>
+        </article>
         <article class="card reveal">
           <a class="peek" href="/apac-ai-marketing-dash/" aria-label="Ouvrir le tableau de bord: Asie-Pacifique"><img src="/assets/work/dash-apac.webp" alt="Tableau de bord Asie-Pacifique&nbsp;: 18 marchés placés selon leur adoption et la part de création de contenu" width="1040" height="560" loading="lazy" decoding="async"></a>
           <div class="card-tag"><span>Asie-Pacifique</span><span>18 marchés</span></div>
@@ -431,14 +446,14 @@
           </div>
         </article>
       </div>
-      <p class="source reveal">Données&nbsp;: Anthropic Economic Index, octobre 2026</p>
+      <p class="source reveal">Coffre-fort&nbsp;: Microsoft Threat Intelligence, novembre 2026. Tableaux de bord&nbsp;: Anthropic Economic Index, octobre 2026</p>
     </section>
 
     <section class="sec" id="selected-work">
       <div class="eyebrow reveal">// réalisations</div>
       <h2 class="h2 reveal">Pensé pour <span class="grad">une vraie équipe.</span></h2>
       <article class="project reveal">
-        <a class="shot" href="https://theinclusioncircle.org.au" target="_blank" rel="noopener" aria-label="Visiter le site de The Inclusion Circle (nouvel onglet)">
+        <a class="shot" href="https://theinclusioncircle.org.au" target="_blank" rel="noopener" aria-label="theinclusioncircle.org.au: visiter le site de The Inclusion Circle (nouvel onglet)">
           <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>theinclusioncircle.org.au</span></div>
           <img src="/assets/work/inclusion-circle.jpg" srcset="/assets/work/inclusion-circle-800.webp 800w, /assets/work/inclusion-circle-1600.webp 1600w" sizes="(max-width:820px) 90vw, 560px" alt="Page d'accueil de The Inclusion Circle&nbsp;: un réseau pour faire avancer la diversité, l'équité et l'inclusion dans les entreprises australiennes" width="1600" height="1000" loading="lazy" decoding="async">
         </a>

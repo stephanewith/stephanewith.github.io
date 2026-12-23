@@ -1,6 +1,6 @@
 /* Rebuilds the images that are pictures of the site itself:
  *   - share previews (og-image.png, assets/og/*.png and one per dashboard)
- *   - the two dashboard pictures on the home page (assets/work/dash-*.webp)
+ *   - the vault and dashboard pictures on the home page (assets/work/vault.webp, dash-*.webp)
  * Run after tools/build.js, with the site served locally:
  *   python3 -m http.server 8102 &   then   node tools/share-images.js http://localhost:8102
  * Needs Playwright and Chrome (PLAYWRIGHT and CHROME can point to them), and cwebp or ffmpeg for WebP. */
@@ -11,7 +11,7 @@ const BASE = process.argv[2] || "http://localhost:8102", ROOT = path.join(__dirn
 const b64 = (p) => fs.readFileSync(ROOT + p).toString("base64");
 
 (async () => {
-  const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--no-sandbox"] });
+  const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ["--no-sandbox", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
   const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, deviceScaleFactor: 2, reducedMotion: "reduce" });
   const page = await ctx.newPage();
   const grab = async (url, sel, css) => {
@@ -36,7 +36,7 @@ const b64 = (p) => fs.readFileSync(ROOT + p).toString("base64");
   const out = await browser.newPage({ viewport: { width: 1200, height: 630 } });
   const card = async (file, title, sub, img, o = {}) => {
     await out.setContent(`<!doctype html><style>@font-face{font-family:SG;src:url(data:font/woff2;base64,${font});font-weight:300 700}
-*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:#05060a;color:#f4f6ff;font-family:SG;position:relative;overflow:hidden}
+*{margin:0;box-sizing:border-box}body{width:1200px;height:630px;background:${o.bg || "#05060a"};color:#f4f6ff;font-family:SG;position:relative;overflow:hidden}
 .l{position:absolute;left:72px;top:72px;bottom:64px;width:${o.width || 500}px;display:flex;flex-direction:column}
 h1{font-size:${o.size || 58}px;line-height:1.05;letter-spacing:-.03em;font-weight:700}h1 em{font-style:normal;white-space:nowrap;background:linear-gradient(90deg,#38e8ff,#c15bff);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
 p{font-size:27px;line-height:1.35;color:#aab1c9;margin-top:26px}.f{margin-top:auto;font-size:24px;font-weight:500}.f span{color:#aab1c9;font-weight:400}
@@ -62,6 +62,20 @@ img{position:absolute;${o.img}}</style><div class="l"><h1>${title}</h1><p>${sub}
     await tile.screenshot({ path: tmp });
     execFileSync("ffmpeg", ["-v", "error", "-y", "-i", tmp, "-quality", "82", ROOT + "assets/work/" + name + ".webp"]);
   }
+  /* the vault, drawn by its own page with the controls hidden */
+  const vault = async (w, h, file) => {
+    await page.setViewportSize({ width: w, height: h });
+    await page.goto(BASE + "/agent-attack-vault/");
+    await page.addStyleTag({ content: "#app{grid-template:minmax(0,1fr)/minmax(0,1fr)!important;height:100vh!important;min-height:0!important}#stage{grid-area:1/1!important}#app header,#panel,#pull,#back,.tag{display:none!important}" });
+    await page.waitForTimeout(4000);
+    const buf = await page.screenshot();
+    if (!file) return buf;
+    const tmp = path.join(require("os").tmpdir(), "vault.png");
+    fs.writeFileSync(tmp, buf);
+    execFileSync("ffmpeg", ["-v", "error", "-y", "-i", tmp, "-quality", "84", ROOT + file]);
+  };
+  await vault(600, 360, "assets/work/vault.webp");
+  await card("agent-attack-vault/og-image.png", "How AI agents break in, and how you stop them", "Pull a 3D vault apart,<br>layer by layer.", uri(await vault(760, 630)), { width: 440, size: 60, bg: "#1c1e1f", img: "right:0;top:0;width:760px;height:630px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%)" });
   await browser.close();
-  console.log("Rebuilt 6 share images and 2 home page pictures");
+  console.log("Rebuilt 7 share images and 3 home page pictures");
 })();
