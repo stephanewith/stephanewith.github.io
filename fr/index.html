@@ -6,8 +6,8 @@
 <script>document.documentElement.classList.add("intro");setTimeout(function(){document.documentElement.classList.remove("intro")},2500);</script>
 
 <!-- Primary meta -->
-<title>Stef With | Principal Solutions Engineer chez Salesforce & marketing IA</title>
-<meta name="description" content="Stef With, Principal Solutions Engineer chez Salesforce à Sydney, sur Agentforce, Data 360 et Marketing Cloud. Observateur au conseil d'administration de The Inclusion Circle, chargé de cours à l'University of New South Wales et sauveteur bénévole à Coogee.">
+<title>Stef With | Principal Solutions Engineer chez Salesforce &amp; marketing IA</title>
+<meta name="description" content="Stef With, Principal Solutions Engineer chez Salesforce à Sydney, sur Agentforce, Data 360 et Marketing Cloud. Observateur au conseil d'administration de The Inclusion Circle, enseignant vacataire à l'University of New South Wales et sauveteur bénévole à Coogee.">
 <meta name="keywords" content="Stef With, Stephane With, Salesforce, Principal Solutions Engineer, Solutions Engineer, Agentforce, Data 360, Marketing Cloud, AI Marketing, Sydney">
 <meta name="robots" content="index, follow">
 <meta name="author" content="Stef With">
@@ -17,33 +17,89 @@
 <link rel="alternate" hreflang="fr" href="https://stephanewith.com/fr/">
 <link rel="alternate" hreflang="x-default" href="https://stephanewith.com/">
 
-<!-- Favicon (uses your existing favicon.svg) -->
+<!-- Favicon -->
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="apple-touch-icon" href="/favicon.svg">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
-<!-- Open Graph / social share.
-     NOTE: og:image points to og-image.png at your site root — add a 1200x630 image there
-     for the preview to render on LinkedIn/iMessage/etc. Everything else works without it. -->
+<!-- Open Graph / social share -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stef With">
-<meta property="og:title" content="Stef With | Principal Solutions Engineer chez Salesforce & marketing IA">
+<meta property="og:title" content="Stef With | Principal Solutions Engineer chez Salesforce &amp; marketing IA">
 <meta property="og:description" content="Principal Solutions Engineer chez Salesforce à Sydney, sur Agentforce, Data 360 et Marketing Cloud. La nuit, je crée des trucs dont on n'a sans doute pas besoin.">
 <meta property="og:url" content="https://stephanewith.com/fr/">
-<meta property="og:image" content="https://stephanewith.com/og-image.png">
+<meta property="og:image" content="https://stephanewith.com/assets/og/home-fr.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stef With, Principal Solutions Engineer chez Salesforce à Sydney">
 <meta property="og:locale" content="fr_FR">
 <meta property="og:locale:alternate" content="en_AU">
 
 <!-- Twitter / X card -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Stef With | Principal Solutions Engineer chez Salesforce & marketing IA">
+<meta name="twitter:title" content="Stef With | Principal Solutions Engineer chez Salesforce &amp; marketing IA">
 <meta name="twitter:description" content="Principal Solutions Engineer chez Salesforce à Sydney. La nuit, je crée des trucs dont on n'a sans doute pas besoin.">
-<meta name="twitter:image" content="https://stephanewith.com/og-image.png">
+<meta name="twitter:image" content="https://stephanewith.com/assets/og/home-fr.png">
 
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/fonts/fonts.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "url": "https://stephanewith.com/fr/",
+  "inLanguage": "fr",
+  "mainEntity": {
+    "@type": "Person",
+    "@id": "https://stephanewith.com/#stef",
+    "name": "Stef With",
+    "alternateName": "Stephane With",
+    "url": "https://stephanewith.com/",
+    "image": "https://stephanewith.com/assets/video/stef-intro-poster.jpg",
+    "jobTitle": "Principal Solutions Engineer",
+    "award": [
+      "APAC SE of the Year 2021",
+      "APAC SE of the Year 2023",
+      "APAC SE of the Year 2025"
+    ],
+    "worksFor": {
+      "@type": "Organization",
+      "name": "Salesforce"
+    },
+    "affiliation": [
+      {
+        "@type": "Organization",
+        "name": "The Inclusion Circle",
+        "url": "https://theinclusioncircle.org.au/"
+      },
+      {
+        "@type": "CollegeOrUniversity",
+        "name": "University of New South Wales"
+      },
+      {
+        "@type": "Organization",
+        "name": "Coogee Surf Life Saving Club"
+      }
+    ],
+    "homeLocation": {
+      "@type": "Place",
+      "name": "Coogee, Sydney, Australia"
+    },
+    "knowsLanguage": [
+      "en",
+      "fr"
+    ],
+    "knowsAbout": [
+      "Agentforce",
+      "Data 360",
+      "Marketing Cloud",
+      "AI marketing"
+    ],
+    "sameAs": [
+      "https://www.linkedin.com/in/agentic-marketing"
+    ]
+  }
+}
+</script>
 <style>
   :root{
     --bg:#05060a;
@@ -63,7 +119,8 @@
     -webkit-font-smoothing:antialiased;
   }
 
-  #field{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block}
+  #field{position:fixed;inset:0;width:100%;height:100%;z-index:0;display:block;opacity:.7}
+  @media (max-width:820px){#field{opacity:.45}}
 
   .grain{
     position:fixed;inset:-50%;z-index:1;pointer-events:none;
@@ -98,9 +155,11 @@
   }
   @keyframes pulse{0%,100%{opacity:1}50%{opacity:.3}}
 
-  main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:1100px;margin:0 auto}
+  .hero{flex:1;width:100%;max-width:1100px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  .face{min-width:0}
+  .made{margin-top:.9rem;font-size:.86rem;line-height:1.5;color:var(--ink-soft);max-width:46ch}
   .name{
-    font-weight:700;font-size:clamp(3.2rem,13vw,9rem);
+    font-weight:700;font-size:clamp(3.4rem,10.5vw,8rem);white-space:nowrap;
     line-height:.92;letter-spacing:-.03em;text-shadow:0 2px 40px rgba(0,0,0,.5);
   }
   .fill{
@@ -131,11 +190,12 @@
   /* key roles */
   .roles{
     margin-top:clamp(1.4rem,3vw,1.9rem);
-    display:flex;flex-direction:column;gap:.5rem;
+    display:flex;flex-direction:column;gap:.5rem;list-style:none;
     font-size:.92rem;color:var(--ink-soft);
   }
   .role{display:block;position:relative;padding-left:1.15em;line-height:1.45}
   .role b{color:var(--ink);font-weight:500}
+  .proof{display:block;color:var(--ink);margin-top:.15rem}
   .role-mark{
     position:absolute;left:0;top:.62em;
     width:5px;height:5px;border-radius:50%;flex:none;
@@ -149,7 +209,7 @@
     letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);
     margin-bottom:.9rem;
   }
-  .pills{display:flex;flex-wrap:wrap;gap:.5rem}
+  .pills{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none}
   .pill{
     display:inline-flex;align-items:center;
     padding:.42em .85em;border-radius:100px;
@@ -197,8 +257,16 @@
   @media (hover:hover) and (pointer:fine){.cue:hover .cue-btn{transform:translateY(2px);box-shadow:0 0 34px -4px rgba(56,232,255,.9)}}
 
   /* sections below the hero */
-  .hero-cta{margin-top:clamp(1.4rem,3vw,1.9rem);display:flex}
-  main{padding-bottom:clamp(5.5rem,12vh,7rem)}
+  .hero-cta{margin-top:clamp(1.4rem,3vw,1.9rem);display:flex;flex-wrap:wrap;gap:.7rem}
+  .link.go{background:linear-gradient(90deg,rgba(56,232,255,.16),rgba(193,91,255,.16));border-color:rgba(56,232,255,.45)}
+  .hero{padding-top:clamp(1.4rem,4vh,2.5rem);padding-bottom:clamp(5rem,11vh,6.5rem)}
+  main .more{padding-bottom:0}
+  .skip{position:absolute;left:1rem;top:-4rem;z-index:10;padding:.6em 1em;border-radius:100px;background:var(--ink);color:var(--bg);text-decoration:none;font-weight:500}
+  .skip:focus{top:1rem}
+  .transcript{margin-top:.5rem;max-width:46ch;color:var(--ink-soft);line-height:1.6;font-size:.95rem}
+  .transcript summary{cursor:pointer;color:var(--ink);width:max-content;padding:.35em 0;text-decoration:underline;text-decoration-color:var(--cyan);text-underline-offset:4px}
+  .transcript summary:focus-visible{outline:2px solid var(--cyan);outline-offset:3px;border-radius:4px}
+  .transcript p{margin-top:.7rem}
   .more{position:relative;z-index:3;padding:0 clamp(1.5rem,5vw,3rem) clamp(1.5rem,5vw,3rem)}
   .sec{max-width:1100px;margin:0 auto;padding:clamp(4rem,12vh,8rem) 0 0}
   .eyebrow{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;color:var(--cyan);margin-bottom:1rem}
@@ -207,11 +275,10 @@
   .grad{background:linear-gradient(90deg,var(--cyan),var(--violet));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 
   /* intro video */
-  .meet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(2rem,6vw,5rem);align-items:center}
   .player{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:#0b0d14;
     border:1px solid var(--line);box-shadow:0 30px 80px -30px rgba(56,232,255,.25),0 0 0 1px rgba(255,255,255,.02)}
   .player video{display:block;width:100%;height:100%;object-fit:cover}
-  .play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;border:0;cursor:pointer;
+  .play{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:3.4%;border:0;cursor:pointer;
     background:linear-gradient(180deg,transparent 50%,rgba(5,6,10,.55));color:var(--ink);font:inherit}
   .play-btn{display:inline-flex;align-items:center;gap:.7rem;padding:.85rem 1.3rem .85rem 1rem;border-radius:100px;
     background:rgba(10,12,20,.7);border:1px solid rgba(56,232,255,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
@@ -220,21 +287,26 @@
   .play:active .play-btn{transform:scale(.97)}
   @media (hover:hover) and (pointer:fine){.play:hover .play-btn{transform:scale(1.04);box-shadow:0 0 40px -4px rgba(56,232,255,.8)}}
   .player.playing .play{display:none}
-  .facts{margin-top:1.8rem;display:flex;gap:2rem;flex-wrap:wrap;font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft)}
-  .facts b{display:block;font-family:'Space Grotesk',sans-serif;font-size:1.05rem;letter-spacing:-.01em;text-transform:none;color:var(--ink);font-weight:500;margin-top:.3rem}
 
   /* research cards */
   .cards{margin-top:clamp(2rem,5vw,3rem);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2.5vw,1.6rem)}
   .card{position:relative;border-radius:22px;padding:clamp(1.4rem,3vw,2.2rem);overflow:hidden;
     background:rgba(12,14,22,.72);border:1px solid var(--line);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
     --mx:50%;--my:0%;transition:border-color .25s ease}
+  .card>*{position:relative}
   .card::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .3s ease;
     background:radial-gradient(420px circle at var(--mx) var(--my),rgba(56,232,255,.12),transparent 60%)}
   @media (hover:hover) and (pointer:fine){.card:hover{border-color:rgba(56,232,255,.4)}.card:hover::before{opacity:1}}
   .card-tag{font-family:'JetBrains Mono',monospace;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between;gap:1rem}
-  .stat{margin-top:clamp(1.6rem,4vw,2.4rem);font-size:clamp(3.4rem,8vw,5.2rem);font-weight:700;letter-spacing:-.04em;line-height:.9;font-variant-numeric:tabular-nums}
-  .stat-label{margin-top:.6rem;color:var(--ink-soft);font-size:.95rem;line-height:1.45;max-width:30ch}
-  .card h3{margin-top:clamp(1.6rem,4vw,2.2rem);font-size:clamp(1.25rem,2.6vw,1.55rem);font-weight:600;letter-spacing:-.015em;line-height:1.2}
+  .peek{display:block;margin:calc(-1*clamp(1.4rem,3vw,2.2rem)) calc(-1*clamp(1.4rem,3vw,2.2rem)) 1.5rem;border-bottom:1px solid var(--line);overflow:hidden;background:#0b0d14}
+  .peek img{display:block;width:100%;height:auto;transition:transform .5s var(--ease-out)}
+  .peek:focus-visible{outline:2px solid var(--cyan);outline-offset:-3px}
+  @media (hover:hover) and (pointer:fine){.peek:hover img{transform:scale(1.03)}}
+  .card h3{margin-top:1rem;font-size:clamp(1.45rem,3vw,1.9rem);font-weight:700;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+  .stat-label{margin-top:.9rem;color:var(--ink-soft);font-size:1rem;line-height:1.5;max-width:38ch}
+  .stat{color:var(--cyan);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .h3{font-size:clamp(1.3rem,3vw,1.6rem);font-weight:700;letter-spacing:-.02em;margin-bottom:1.1rem}
+  .sec--tools{padding-top:clamp(3rem,9vh,5rem)}
   .card-links{margin-top:1.6rem;display:flex;gap:.6rem;flex-wrap:wrap;position:relative}
   .btn{display:inline-flex;align-items:center;gap:.5em;padding:.62em 1em;border-radius:100px;text-decoration:none;font-size:.9rem;font-weight:500;
     color:var(--ink);border:1px solid var(--line);background:rgba(255,255,255,.03);
@@ -260,13 +332,13 @@
   .facts2 span{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.04em;color:var(--ink);padding:.45em .8em;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.03)}
   @media (max-width:820px){.project{grid-template-columns:1fr}}
   .more .bottom{max-width:1100px;margin:clamp(4rem,12vh,7rem) auto 0}
-  @media (max-width:820px){.meet{grid-template-columns:1fr}.player{max-width:420px}.cards{grid-template-columns:1fr}}
+  @media (max-width:820px){.hero{grid-template-columns:1fr;gap:1.6rem;padding-bottom:0}.who{display:contents}.who>*{order:1}.face{order:2}.who>.roles{order:3;margin-top:.4rem}.hero{display:flex;flex-direction:column;align-items:stretch;gap:0}.face{margin:1.6rem 0 1.8rem}.player{max-width:480px;aspect-ratio:6/5}.player video{object-position:50% 0}.player.playing{aspect-ratio:4/5}.cards{grid-template-columns:1fr}.cue{display:none}.wrap{min-height:0;padding-bottom:0}}
 
   /* elements revealed on scroll start hidden only when Motion is running */
   .has-motion .reveal{opacity:0}
 
   /* Motion: elements wait hidden until the entrance runs (flag removed after 2.5s as a safety net) */
-  .intro .top,.intro .name .ch,.intro .fill,.intro .tagline,.intro .role,.intro .pill,.intro .tools-label,.intro .bottom,.intro .hero-cta{opacity:0}
+  .intro .top,.intro .name .ch,.intro .fill,.intro .tagline,.intro .role,.intro .face,.intro .bottom,.intro .hero-cta{opacity:0}
   .name .ch{display:inline-block;will-change:transform}
   /* room below the baseline so gradient-clipped descenders (the "y" in curiosity) are not cut */
   .fill .word{display:inline-block;padding:0 .04em .18em 0;margin-bottom:-.18em;line-height:1.15}
@@ -286,91 +358,80 @@
 </style>
 </head>
 <body>
-  <canvas id="field"></canvas>
-  <div class="grain"></div>
-  <div class="vignette"></div>
+  <a class="skip" href="#work">Aller aux réalisations</a>
+  <canvas id="field" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="vignette" aria-hidden="true"></div>
 
+  <main>
   <div class="wrap">
     <header class="top">
       <span><span class="dot"></span>Coogee, Sydney</span>
-      <span class="est">originaire de France</span><a class="lang" href="/" hreflang="en" lang="en" aria-label="English version">EN</a>
+      <span class="est">originaire de France</span><a class="lang" href="/" hreflang="en" lang="en" aria-label="EN, English version">EN</a>
     </header>
 
-    <main>
+    <div class="hero">
+      <div class="who">
       <h1 class="name" aria-label="Stef With, avec curiosité"><span class="letters" aria-hidden="true">Stef&nbsp;With</span><span class="fill" aria-label="Avec curiosité"><span class="with">Avec</span> <span class="word" id="word">curiosité</span><span class="cursor" aria-hidden="true"></span></span></h1>
       <p class="tagline">Le jour, <b>je suis Solutions Engineer</b>.<br>La nuit, <b>je crée des trucs dont on n'a sans doute pas besoin</b>.</p>
 
-      <div class="roles">
-        <span class="role"><span class="role-mark"></span>Principal Solutions Engineer, <b>Salesforce</b></span>
-        <span class="role"><span class="role-mark"></span>Observateur au conseil d'administration, <b>The Inclusion Circle</b></span>
-        <span class="role"><span class="role-mark"></span>Chargé de cours, <b>University of New South Wales</b></span>
-        <span class="role"><span class="role-mark"></span>Sauveteur bénévole, <b>Coogee SLSC</b></span>
-        <span class="role"><span class="role-mark"></span>Co-responsable du sponsoring et de la levée de fonds, <b>Coogee SLSC</b></span>
-      </div>
-
-      <section class="tools">
-        <div class="tools-label">// mes outils</div>
-        <div class="pills" id="pills"></div>
-      </section>
       <div class="hero-cta">
+        <a class="link go" href="#work">Voir ce que je crée</a>
         <a class="link" href="https://www.linkedin.com/in/agentic-marketing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
           Me contacter sur LinkedIn
         </a>
       </div>
-    </main>
-    <a class="cue" href="#meet" aria-label="Aller à la vidéo d'intro"><span>Défiler</span><span class="cue-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></a>
-  </div>
+      <ul class="roles">
+        <li class="role"><span class="role-mark"></span>Principal Solutions Engineer, <b>Salesforce</b><span class="proof">«&nbsp;APAC SE of the Year&nbsp;» en 2021, 2023 et 2025. 14 certifications Salesforce.</span></li>
+        <li class="role"><span class="role-mark"></span>Observateur au conseil d'administration, <b>The Inclusion Circle</b></li>
+        <li class="role"><span class="role-mark"></span>Enseignant vacataire, <b>University of New South Wales</b></li>
+        <li class="role"><span class="role-mark"></span>Sauveteur bénévole, <b>Coogee SLSC</b></li>
+        <li class="role"><span class="role-mark"></span>Co-responsable du sponsoring et de la levée de fonds, <b>Coogee SLSC</b></li>
+      </ul>
 
-  <div class="more">
-    <section class="sec" id="meet">
-      <div class="meet">
-        <div>
-          <div class="eyebrow reveal">// 40 secondes avec Stef</div>
-          <h2 class="h2 reveal">Tout le monde parle de l'IA. <span class="grad">Moi, je préfère vous montrer.</span></h2>
-          <p class="lede reveal">Une courte présentation, faite à ma manière&nbsp;: ma photo, ma voix, un avatar IA et une animation entièrement codée.</p>
-          <div class="facts reveal">
-            <span>Avatar<b>HeyGen Avatar 6</b></span>
-            <span>Voix<b>Clone vocal ElevenLabs</b></span>
-            <span>Animation<b>HyperFrames</b></span>
-          </div>
-        </div>
-        <div class="player reveal" id="player">
-          <video id="intro" src="/assets/video/stef-intro-fr.mp4" poster="/assets/video/stef-intro-fr-poster.jpg" playsinline preload="none"></video>
-          <button class="play" id="play" type="button" aria-label="Lire la vidéo d'intro avec le son">
+      </div>
+      <div class="face">
+        <div class="player" id="player">
+          <video id="intro" src="/assets/video/stef-intro-fr.mp4" poster="/assets/video/stef-intro-fr-poster.jpg" width="1080" height="1350" playsinline preload="none"><track kind="captions" src="/assets/video/stef-intro.fr.vtt" srclang="fr" label="Français"></video>
+          <button class="play" id="play" type="button" aria-label="Regarder avec le son : vidéo d'intro de 40 secondes">
             <span class="play-btn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Regarder avec le son</span>
           </button>
         </div>
+        <p class="made">Ma photo, ma voix, un avatar IA et une animation entièrement codée. Réalisé avec HeyGen, ElevenLabs et HyperFrames.</p>
+          <details class="transcript"><summary>Lire la transcription</summary><p>Tout le monde parle de l'IA. Moi, je préfère vous montrer ce qu'elle sait faire. Je m'appelle Stef. Le jour, je suis Solutions Engineer. La nuit, je crée des trucs dont on n'a sans doute pas besoin, jusqu'au jour où on en a besoin.</p><p>Tout a commencé quelque part en France. Aujourd'hui, je vis à Coogee, à Sydney. J'enseigne à l'UNSW, je siège comme observateur au conseil d'administration de The Inclusion Circle, et je surveille les vagues comme sauveteur bénévole.</p><p>Ce qui relie tout ça&nbsp;? La curiosité. Et l'envie de transformer de grandes idées en choses concrètes, vraiment utiles. Si ça vous parle, contactez-moi.</p></details>
       </div>
-    </section>
+    </div>
+    <a class="cue" href="#work" aria-label="Défiler vers les réalisations"><span>Défiler</span><span class="cue-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></a>
+  </div>
 
+  <div class="more">
     <section class="sec" id="work">
-      <div class="eyebrow reveal">// recherche · IA × marketing</div>
-      <h2 class="h2 reveal">Comment les équipes marketing <span class="grad">utilisent vraiment l'IA.</span></h2>
-      <p class="lede reveal">J'ai analysé l'Anthropic Economic Index, marché par marché. Chaque étude comprend une courte synthèse et un tableau de bord interactif pour explorer les données par vous-même. Les deux sont en anglais.</p>
+      <div class="eyebrow reveal">// à vous de voir</div>
+      <h2 class="h2 reveal">Tout le monde parle de l'IA. <span class="grad">Moi, je préfère vous montrer.</span></h2>
+      <p class="lede reveal">J'ai créé deux tableaux de bord interactifs qui montrent comment Claude est utilisé pour le marketing, marché par marché. Chacun s'accompagne d'une courte étude. Le tout est en anglais.</p>
       <div class="cards">
         <article class="card reveal">
+          <a class="peek" href="/apac-ai-marketing-dash/" aria-label="Ouvrir le tableau de bord: Asie-Pacifique"><img src="/assets/work/dash-apac.webp" alt="Tableau de bord Asie-Pacifique&nbsp;: 18 marchés placés selon leur adoption et la part de création de contenu" width="1040" height="560" loading="lazy" decoding="async"></a>
           <div class="card-tag"><span>Asie-Pacifique</span><span>18 marchés</span></div>
-          <div class="stat"><span class="num" data-to="17">17</span><span class="grad"> sur 18</span></div>
-          <div class="stat-label">marchés d'Asie-Pacifique où la création de contenu arrive en tête des usages de Claude</div>
-          <h3>Le contenu domine, le référencement s'automatise et le Pakistan produit plus que tous les autres.</h3>
+          <h3>Les plus grandes parts de marketing se trouvent là où l'adoption est faible.</h3>
+          <p class="stat-label"><b class="stat"><span class="num" data-to="17">17</span> sur 18</b> marchés où la création de contenu est le premier usage de Claude</p>
           <div class="card-links">
-            <a class="btn primary" href="/writing/ai-marketing-apac/">Lire l'analyse <span class="arr">&rarr;</span></a>
-            <a class="btn" href="/apac-ai-marketing-dash/">Ouvrir le tableau de bord</a>
+            <a class="btn primary" href="/apac-ai-marketing-dash/">Ouvrir le tableau de bord <span class="arr">&rarr;</span></a>
+            <a class="btn" href="/writing/ai-marketing-apac/">Lire l'étude</a>
           </div>
-          <div class="source">Données&nbsp;: Anthropic Economic Index, octobre 2026</div>
         </article>
         <article class="card reveal">
+          <a class="peek" href="/eu-ai-marketing-dash/" aria-label="Ouvrir le tableau de bord: Europe"><img src="/assets/work/dash-eu.webp" alt="Tableau de bord Europe&nbsp;: carte des marchés selon le rapport entre contenu marketing et planification" width="1040" height="560" loading="lazy" decoding="async"></a>
           <div class="card-tag"><span>Europe</span><span>33 marchés</span></div>
-          <div class="stat"><span class="num" data-to="3.0" data-dec="1">3,0</span><span class="grad">&times;</span></div>
-          <div class="stat-label">plus de planification que de production de contenu en Norvège</div>
-          <h3>L'e-mail devance le contenu, les pays nordiques planifient pendant que l'Est produit.</h3>
+          <h3>Une forte part de marketing ne veut pas dire plus de contenu.</h3>
+          <p class="stat-label"><b class="stat"><span class="num" data-to="3.0" data-dec="1">3,0</span>&times;</b> plus de planification que de contenu marketing en Norvège, l'écart le plus large d'Europe</p>
           <div class="card-links">
-            <a class="btn primary" href="/writing/ai-marketing-europe/">Lire l'analyse <span class="arr">&rarr;</span></a>
-            <a class="btn" href="/eu-ai-marketing-dash/">Ouvrir le tableau de bord</a>
+            <a class="btn primary" href="/eu-ai-marketing-dash/">Ouvrir le tableau de bord <span class="arr">&rarr;</span></a>
+            <a class="btn" href="/writing/ai-marketing-europe/">Lire l'étude</a>
           </div>
-          <div class="source">Données&nbsp;: Anthropic Economic Index, octobre 2026</div>
         </article>
       </div>
+      <p class="source reveal">Données&nbsp;: Anthropic Economic Index, octobre 2026</p>
     </section>
 
     <section class="sec" id="selected-work">
@@ -379,7 +440,7 @@
       <article class="project reveal">
         <a class="shot" href="https://theinclusioncircle.org.au" target="_blank" rel="noopener" aria-label="Visiter le site de The Inclusion Circle (nouvel onglet)">
           <div class="shot-bar" aria-hidden="true"><i></i><i></i><i></i><span>theinclusioncircle.org.au</span></div>
-          <img src="/assets/work/inclusion-circle.jpg" alt="Page d'accueil de The Inclusion Circle&nbsp;: un réseau pour faire avancer la diversité, l'équité et l'inclusion dans les entreprises australiennes" width="1600" height="1000" loading="lazy">
+          <img src="/assets/work/inclusion-circle.jpg" srcset="/assets/work/inclusion-circle-800.webp 800w, /assets/work/inclusion-circle-1600.webp 1600w" sizes="(max-width:820px) 90vw, 560px" alt="Page d'accueil de The Inclusion Circle&nbsp;: un réseau pour faire avancer la diversité, l'équité et l'inclusion dans les entreprises australiennes" width="1600" height="1000" loading="lazy" decoding="async">
         </a>
         <div>
           <div class="card-tag"><span>The Inclusion Circle · site web</span><span>nov. 2026</span></div>
@@ -397,14 +458,36 @@
       </article>
     </section>
 
-    <footer class="bottom reveal">
-      <span class="meta">// bonjour, vous voilà dans le coin tranquille d'Internet</span>
+    <section class="sec sec--tools" id="tools">
+      <h2 class="h3 reveal">Mes outils</h2>
+      <ul class="pills" id="pills">
+          <li class="pill" style="--brand:#1ab0ff">Agentforce</li>
+          <li class="pill" style="--brand:#e08c62">Claude</li>
+          <li class="pill" style="--brand:#19c99a">OpenAI</li>
+          <li class="pill" style="--brand:#6ea8ff">Gemini</li>
+          <li class="pill" style="--brand:#e8ebff">ElevenLabs</li>
+          <li class="pill" style="--brand:#b9c0d4">Cursor</li>
+          <li class="pill" style="--brand:#b48cff">GitHub Copilot</li>
+          <li class="pill" style="--brand:#2fd4e8">Perplexity</li>
+          <li class="pill" style="--brand:#e8ebff">Runway</li>
+          <li class="pill" style="--brand:#ff6b8f">Slack AI</li>
+          <li class="pill" style="--brand:#7d8bff">Wispr Flow</li>
+          <li class="pill" style="--brand:#a98cff">MeshMesh</li>
+        </ul>
+    </section>
+
+  </div>
+  </main>
+
+  <footer class="more">
+    <div class="bottom reveal">
+      <span class="meta">// bonjour, vous avez trouvé un coin tranquille d'Internet</span>
       <a class="link" href="https://www.linkedin.com/in/agentic-marketing" target="_blank" rel="noopener">
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.55V9h3.57v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
         LinkedIn
       </a>
-    </footer>
-  </div>
+    </div>
+  </footer>
 
 <script>
   // rotating "With ___" word
@@ -412,39 +495,8 @@
     var words = ["curiosité","intention","un café","des projets perso douteux","de bonnes intentions","un plan, à peu près","du sel encore dans les cheveux"];
     var el = document.getElementById("word");
     if(el && !window.matchMedia("(prefers-reduced-motion: reduce)").matches){
-      window.__words = words; return; // rotation handled by Motion module
-      var i=0;
-      setInterval(function(){
-        i=(i+1)%words.length; el.style.opacity=0;
-        setTimeout(function(){ el.textContent=words[i]; el.style.opacity=1; },300);
-      },2800);
+      window.__words = words; // rotation handled by the Motion module below
     }
-  })();
-
-  // tools — name + brand colour (brightened for dark bg). edit freely.
-  (function(){
-    var tools = [
-      {name:"Agentforce",     c:"#1ab0ff"},
-      {name:"Claude",         c:"#e08c62"},
-      {name:"OpenAI",         c:"#19c99a"},
-      {name:"Gemini",         c:"#6ea8ff"},
-      {name:"ElevenLabs",     c:"#e8ebff"},
-      {name:"Cursor",         c:"#b9c0d4"},
-      {name:"GitHub Copilot", c:"#b48cff"},
-      {name:"Perplexity",     c:"#2fd4e8"},
-      {name:"Runway",         c:"#e8ebff"},
-      {name:"Slack AI",       c:"#ff6b8f"},
-      {name:"Wispr Flow",     c:"#7d8bff"},
-      {name:"MeshMesh",       c:"#a98cff"}
-    ];
-    var wrap = document.getElementById("pills");
-    tools.forEach(function(t){
-      var el = document.createElement("span");
-      el.className = "pill";
-      el.style.setProperty("--brand", t.c);
-      el.textContent = t.name;
-      wrap.appendChild(el);
-    });
   })();
 
   // flowing neon particle field
@@ -459,7 +511,11 @@
       [56,232,255],[92,140,255],[193,91,255],[255,86,196]
     ];
 
+    var lastW = 0, lastH = 0;
     function resize(){
+      // phones fire resize when the address bar slides away: stretch, don't restart the field
+      if(innerWidth === lastW && Math.abs(innerHeight - lastH) < 160){ canvas.style.height = innerHeight+"px"; return; }
+      lastW = innerWidth; lastH = innerHeight;
       W = canvas.width = Math.floor(innerWidth*DPR);
       H = canvas.height = Math.floor(innerHeight*DPR);
       canvas.style.width = innerWidth+"px";
@@ -537,7 +593,7 @@
   const intro = async () => {
     if (reduce) {
       // gentler: opacity only, no movement
-      animate([...$$(".top, .name .ch, .fill, .tagline, .role, .tools-label, .pill, .hero-cta, .cue")], { opacity: [0, 1] }, { duration: 0.4 });
+      animate([...$$(".top, .name .ch, .fill, .tagline, .role, .hero-cta, .face, .cue")], { opacity: [0, 1] }, { duration: 0.4 });
       root.classList.remove("intro");
       return;
     }
@@ -549,9 +605,8 @@
       [".tagline", { opacity: [0, 1], y: [12, 0] }, { duration: 0.7, ease: easeOut, at: 0.75 }],
       [".role", { opacity: [0, 1], x: [-10, 0] }, { duration: 0.6, ease: easeOut, delay: stagger(0.08), at: 0.9 }],
       [".role-mark", { scale: [0.4, 1] }, { type: "spring", duration: 0.5, bounce: 0.3, delay: stagger(0.08), at: 0.95 }],
-      [".tools-label", { opacity: [0, 1] }, { duration: 0.5, at: 1.15 }],
-      [".pill", { opacity: [0, 1], y: [10, 0], scale: [0.96, 1] }, { duration: 0.5, ease: easeOut, delay: stagger(0.03), at: 1.2 }],
-      [".hero-cta", { opacity: [0, 1], y: [10, 0] }, { duration: 0.5, ease: easeOut, at: 1.45 }],
+      [".hero-cta", { opacity: [0, 1], y: [10, 0] }, { duration: 0.5, ease: easeOut, at: 0.9 }],
+      [".face", { opacity: [0, 1], y: [18, 0] }, { duration: 0.8, ease: easeOut, at: 0.35 }],
       [".cue", { opacity: [0, 1] }, { duration: 0.8, at: 1.6 }],
     ];
     await animate(seq).finished;
@@ -578,7 +633,7 @@
   // hero drifts up and fades as you scroll away, cue disappears
   if (!reduce) {
     const hero = document.querySelector(".wrap");
-    scroll(animate("main", { y: [0, -60], opacity: [1, 0.15] }, { ease: "linear" }), { target: hero, offset: ["start start", "end start"] });
+    if (matchMedia("(min-width: 821px)").matches) scroll(animate(".hero", { y: [0, -60], opacity: [1, 0.15] }, { ease: "linear" }), { target: hero, offset: ["start start", "end start"] });
     scroll(animate(".cue", { opacity: [1, 0] }, { ease: "linear" }), { target: hero, offset: ["start start", "20vh start"] });
   }
 
@@ -608,6 +663,7 @@
   if (word && !reduce && window.__words) {
     let i = 0;
     setInterval(async () => {
+      if (document.hidden) return;
       i = (i + 1) % window.__words.length;
       await animate(word, { opacity: 0, y: "-0.25em", filter: "blur(6px)" }, { duration: 0.25, ease: easeOut }).finished;
       word.textContent = window.__words[i];

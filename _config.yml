@@ -1,0 +1,5 @@
+# GitHub Pages: keep working files out of the published site
+exclude:
+  - tools
+  - CLAUDE.md
+  - README.md

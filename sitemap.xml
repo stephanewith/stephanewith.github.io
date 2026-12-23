@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://stephanewith.com/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://stephanewith.com/fr/</loc><lastmod>2026-12-07</lastmod></url>
-  <url><loc>https://stephanewith.com/apac-ai-marketing-dash/</loc><lastmod>2026-07-21</lastmod></url>
-  <url><loc>https://stephanewith.com/eu-ai-marketing-dash/</loc><lastmod>2026-07-21</lastmod></url>
-  <url><loc>https://stephanewith.com/writing/ai-marketing-apac/</loc><lastmod>2026-11-25</lastmod></url>
-  <url><loc>https://stephanewith.com/writing/ai-marketing-europe/</loc><lastmod>2026-11-25</lastmod></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://stephanewith.com/</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://stephanewith.com/"/><xhtml:link rel="alternate" hreflang="fr" href="https://stephanewith.com/fr/"/></url>
+  <url><loc>https://stephanewith.com/fr/</loc><lastmod>2026-12-23</lastmod><xhtml:link rel="alternate" hreflang="en" href="https://stephanewith.com/"/><xhtml:link rel="alternate" hreflang="fr" href="https://stephanewith.com/fr/"/></url>
+  <url><loc>https://stephanewith.com/writing/ai-marketing-apac/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://stephanewith.com/writing/ai-marketing-europe/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://stephanewith.com/apac-ai-marketing-dash/</loc><lastmod>2026-12-23</lastmod></url>
+  <url><loc>https://stephanewith.com/eu-ai-marketing-dash/</loc><lastmod>2026-12-23</lastmod></url>
 </urlset>

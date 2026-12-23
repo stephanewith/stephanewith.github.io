@@ -88,9 +88,9 @@
       });
       months.forEach(function (m, i) {
         kids.push(h("text", { key: "m" + i, x: x(i), y: H + 14, textAnchor: i === 0 ? "start" : i === months.length - 1 ? "end" : "middle",
-          fill: "#6f7690", fontSize: 10, fontFamily: "'JetBrains Mono',monospace" }, monthLabel(m)));
+          fill: "#6f7690", fontSize: 13, fontFamily: "'JetBrains Mono',monospace" }, monthLabel(m)));
       });
-      return h("svg", { className: "chg-svg", viewBox: "0 -2 " + W + " " + (H + 18), role: "img", "aria-label": props.label }, kids);
+      return h("svg", { className: "chg-svg", viewBox: "0 -2 " + W + " " + (H + 22), role: "img", "aria-label": props.label }, kids);
     }
 
     function Card(props) {

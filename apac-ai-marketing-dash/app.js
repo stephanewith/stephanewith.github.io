@@ -1,6 +1,7 @@
 /* =============================================================================
- * Marketing & AI in APAC: how marketing teams use Claude
- * Anthropic Economic Index (Apr–May 2026). Data: CC-BY.
+ * Marketing & AI in APAC: how Claude is used for marketing work
+ * Anthropic Economic Index (October 2026, compared with May). Data: CC-BY.
+ * The May values keep their old key names (contentApr, usageIdxApr).
  *
  * Readable source, reconstructed from the deployed esbuild bundle.
  * Stack: React 18.3.1 + ReactDOM + Recharts, all vendored (no CDN at runtime).
@@ -613,7 +614,7 @@
    }
   },
   {
-   "name": "Market Research",
+   "name": "Market research and marketing specialists",
    "full": "Market Research Analysts & Marketing Specialists",
    "pct": 0.16,
    "automation": 53.64,
@@ -626,7 +627,7 @@
    "learning": 13.15,
    "validation": 1.62,
    "prev": {
-    "name": "Market Research",
+    "name": "Market research and marketing specialists",
     "full": "Market Research Analysts & Marketing Specialists",
     "pct": 0.22,
     "automation": 45.58,
@@ -1009,7 +1010,7 @@
   var CHANGES = {
  "eyebrow": "What changed · May → Oct 2026",
  "title": "Marketing is a shrinking slice of Claude use",
- "intro": "Five months of new data. Only changes that held month after month made the cut.",
+ "intro": "Every month from May to October 2026, as shares of Claude use.",
  "months": [
   "2026-05-01",
   "2026-06-01",
@@ -1018,7 +1019,7 @@
   "2026-09-01",
   "2026-10-01"
  ],
- "note": "What held steady: how hands-off marketing work is. The \"do it for me\" share across marketing roles moved between 37% and 40% with no clear direction. All figures are shares of sampled conversations, not counts. In October Anthropic began sampling chat and Cowork together, and it re-issued April and May with its new method, so May figures here differ slightly from the previous version of this dashboard. Each card shows every month, so a change that only appears in October is not treated as a trend.",
+ "note": "Eight of the nine marketing roles handed over more work in October than in May, and their simple average went from 37% to 40%. All Claude use moved the same way, from 49% to 51%, so read it as a general shift, not a marketing one. All figures are shares of sampled conversations, not counts. In October Anthropic began sampling chat and Cowork together, so a jump that only shows in October may partly reflect that. It also re-issued April and May with its new method, so May figures here differ slightly from the previous version of this dashboard.",
  "items": [
   {
    "k": "Marketing content as the output",
@@ -1026,7 +1027,7 @@
    "to": 1.91,
    "unit": "%",
    "dp": 2,
-   "sentence": "Share of conversations worldwide whose main output is marketing or social content: down every month, and lower in 17 of 18 APAC markets. Requests for social posts and marketing copy fell 26%.",
+   "sentence": "Share of conversations worldwide whose main output is marketing or social content: down every month, and lower in 17 of 18 APAC markets. The share of requests for social posts and marketing copy fell by about a quarter.",
    "lines": [
     {
      "name": "Global",
@@ -1060,7 +1061,7 @@
    "to": 2.06,
    "unit": "%",
    "dp": 2,
-   "sentence": "Share of conversations worldwide that produce an image or graphic. Up every month and more than doubled: marketing work is moving from words to visuals.",
+   "sentence": "Share of conversations worldwide that produce an image or graphic. Up every month. The biggest jump came in October, when the sampling changed. This covers all Claude use, not only marketing.",
    "lines": [
     {
      "name": "Global",
@@ -1082,7 +1083,7 @@
    "to": 4.57,
    "unit": "%",
    "dp": 2,
-   "sentence": "Conversations matched to nine marketing roles, as a share of all of them worldwide. A shrinking slice of a growing pie: other uses grew faster.",
+   "sentence": "Conversations matched to nine marketing roles, as a share of all of them worldwide. Down every month.",
    "lines": [
     {
      "name": "9 marketing roles",
@@ -1104,7 +1105,7 @@
    "to": 5.85,
    "unit": "×",
    "dp": 2,
-   "sentence": "Singapore now leads, ahead of Australia (6.48× → 5.64×). Both use Claude about six times more than their population alone would predict.",
+   "sentence": "Singapore is just ahead of Australia (6.48× → 5.64×). The lead changed hands during the period, and both are lower than in May.",
    "lines": [
     {
      "name": "Singapore",
@@ -1883,7 +1884,10 @@
 
   /* --- Derived data + formatters ------------------------------------------- */
   var fmt = function (n, dp) {
-    return n == null ? "n/a" : n.toFixed(dp == null ? 1 : dp);
+    if (n == null) return "n/a";
+    /* round half up: 5.85.toFixed(1) gives "5.8", the write-up says 5.9 */
+    var d = dp == null ? 1 : dp, p = Math.pow(10, d);
+    return ((Math.sign(n) * Math.round((Math.abs(n) + 1e-9) * p)) / p).toFixed(d);
   };
   var GLOBAL = DATA.countries.find(function (d) {
     return d.id === "GLOBAL";
@@ -2081,7 +2085,7 @@
     });
     var radOf = function (r) {
       var t = mMax === mMin ? 0.5 : (r.mktgArtifact - mMin) / (mMax - mMin);
-      return 1.2 * Math.sqrt((300 + t * 460) / Math.PI);
+      return 1.2 * Math.sqrt((240 + t * 380) / Math.PI);
     };
     var pxX = function (r) {
       return (Math.log(r.usageIdx / 0.09) / LOGSPAN) * PW;
@@ -2097,7 +2101,7 @@
             B = rows[cj];
           var dxp = pxX(A) - pxX(B);
           var dyp = pxY(A.contentVis) - pxY(B.contentVis);
-          var need = radOf(A) + radOf(B) + 8;
+          var need = radOf(A) + radOf(B) + 1;
           var dist = Math.sqrt(dxp * dxp + dyp * dyp);
           if (dist < need) {
             var pushPt = (((need - dist) / 2 + 0.5) / PH) * 17;
@@ -2165,10 +2169,18 @@
           }
         }
       }
+      /* a flag moved by the overlap fix points back to its true value */
+      var trueMark = null, trueY = ys ? ys(m.contentMay) : null;
+      if (trueY != null && Math.abs(trueY - cy) > r + 1) {
+        trueMark = h("g", { "aria-hidden": true, pointerEvents: "none" },
+          h("line", { x1: cx, x2: cx, y1: trueY, y2: cy + (trueY > cy ? r : -r), stroke: C.ink, strokeWidth: 1.5 }),
+          h("circle", { cx: cx, cy: trueY, r: 3, fill: C.ink }));
+      }
       return h(
         "g",
         null,
         tail,
+        trueMark,
         h(
           "g",
           {
@@ -2352,7 +2364,7 @@
               marginTop: 12,
             },
           },
-          "Across the region, 19\u201333% of all Claude.ai conversations are content creation and copywriting: the top use case in 17 of 18 markets and top-two in all of them (education leads in Mongolia). Adoption intensity and marketing behaviour split the region into distinct clusters.",
+          "Across the region, 19\u201333% of all Claude.ai conversations are content creation and copywriting: the top use case in 17 of 18 markets and top-two in all of them (education leads in Mongolia). That covers all content, not only marketing: in Indonesia, half of all conversations are coursework.",
         ),
       ),
       /* --- KPI cards --- */
@@ -2424,7 +2436,7 @@
             h(
               Eyebrow,
               null,
-              "Adoption \u00D7 marketing intensity \u00B7 October 2026",
+              "Adoption \u00D7 content creation \u00B7 October 2026",
             ),
             h(
               "div",
@@ -2481,7 +2493,9 @@
             h(
               "span",
               { style: { fontSize: 12, color: C.muted } },
-              "Ring = cluster \u00B7 size = marketing artifact share \u00B7 tail = May position",
+              isNarrow
+                ? "Ring = cluster"
+                : "Ring = cluster \u00B7 size = marketing-content share \u00B7 tail = May position \u00B7 where a flag is moved to avoid overlap, the small dot marks its true value",
             ),
           ),
         ),
@@ -2507,17 +2521,17 @@
           h(Callout, {
             color: C.ultra,
             title: "Established markets",
-            body: "Singapore (5.9\u00D7), Australia, NZ, Korea: high adoption and the region's strongest email output. Singapore took the regional lead from Australia between May and October. Korea pairs the highest developed-market content share (25.8%) with one of the lowest marketing-artifact shares; its content skews non-commercial.",
+            body: "Adoption of 1.5\u00D7 or more: Singapore (5.9\u00D7), Australia, New Zealand, South Korea, Taiwan and Japan. Singapore took the regional lead from Australia between May and October. Australia, New Zealand and Singapore are among the region's heaviest email users. Korea has the group's highest content-creation share (25.8%) but puts only 1.2% of its usage into marketing content.",
           }),
           h(Callout, {
             color: C.amber,
             title: "Rising markets",
-            body: "Japan, Taiwan, Mongolia, Malaysia, Thailand, Vietnam, Sri Lanka: near-parity adoption. Vietnam has the highest work share in APAC (59%); Thailand sits at 53%.",
+            body: "Adoption of 0.5\u00D7 to 1.5\u00D7: Mongolia, Malaysia, Vietnam, Thailand, Indonesia, Sri Lanka and the Philippines. Vietnam has the highest work share in APAC (59%). Indonesia has the highest content-creation share (32.6%), and 51% of its conversations are coursework.",
           }),
           h(Callout, {
             color: C.violet,
             title: "Emerging markets",
-            body: "Philippines, Pakistan, India, Indonesia and others: low per-capita adoption but the region's highest marketing output. Pakistan produces marketing artifacts at 4.6% of usage, 2.4\u00D7 the global rate.",
+            body: "Adoption under 0.5\u00D7: Pakistan, India, Nepal, Cambodia and Bangladesh. Low use per person, but the three highest marketing-content shares in the region are here: Pakistan (4.6%, 2.4\u00D7 the global rate), Bangladesh (3.3%) and Nepal (3.2%).",
           }),
         ),
       ),
@@ -2590,7 +2604,7 @@
               },
               label: {
                 value:
-                  "Adoption index \u00B7 usage \u00F7 working-age pop. share \u00B7 log scale \u25C7",
+                  "Adoption index \u00B7 usage \u00F7 working-age pop. share \u00B7 log scale",
                 position: "insideBottom",
                 offset: -24,
                 fontSize: 12,
@@ -2601,6 +2615,10 @@
               type: "number",
               dataKey: "contentVis",
               domain: [17, 34],
+              ticks: [20, 25, 30],
+              tickFormatter: function (v) {
+                return v + "%";
+              },
               tick: {
                 fontSize: 12,
                 fill: C.muted,
@@ -2618,7 +2636,7 @@
             h(Recharts.ZAxis, {
               type: "number",
               dataKey: "mktgArtifact",
-              range: [300, 760],
+              range: [240, 620],
             }),
             h(Recharts.ReferenceLine, {
               x: 1,
@@ -2886,8 +2904,10 @@
     var sel = DATA.occupations.find(function (o) {
       return o.name === selName;
     });
+    var narrowRoles = useIsNarrow(700);
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var AXIS_MIN = 26,
-      AXIS_MAX = 58;
+      AXIS_MAX = 60;
     var pos = function (v) {
       return ((v - AXIS_MIN) / (AXIS_MAX - AXIS_MIN)) * 100;
     };
@@ -2922,7 +2942,7 @@
               lineHeight: 1.15,
             },
           },
-          "The automation gradient: performance marketing delegates, creative marketing collaborates.",
+          "Search hands work over. Most marketing work doesn't.",
         ),
         h(
           "p",
@@ -2939,7 +2959,7 @@
           h("b", { style: { color: C.teal } }, "augmentation"),
           " (iterating with AI) and ",
           h("b", { style: { color: C.magenta } }, "automation"),
-          " (handing work off). Search marketers hand off a majority of tasks; writers and designers keep AI in the loop.",
+          " (handing work off). Only two of nine marketing roles go past the average for all Claude use; writing and design stay well below it. These role figures are worldwide, not APAC only.",
         ),
       ),
       /* gradient chart card */
@@ -3089,7 +3109,7 @@
               style: {
                 fontFamily: "'JetBrains Mono', monospace",
                 fontSize: 11,
-                letterSpacing: "0.08em",
+                letterSpacing: "0",
                 textTransform: "uppercase",
                 color: C.muted,
                 textAlign: "right",
@@ -3119,6 +3139,11 @@
                     key: o.name,
                     onClick: function () {
                       setSel(o.name);
+                      if (narrowRoles)
+                        requestAnimationFrame(function () {
+                          var d = document.getElementById("role-detail");
+                          if (d) d.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+                        });
                     },
                     "aria-pressed": on,
                     className: "role-row",
@@ -3192,6 +3217,16 @@
                       "aria-hidden": true,
                       style: {
                         position: "absolute",
+                        top: -3,
+                        bottom: -3,
+                        left: pos(GLOBAL.automation) + "%",
+                        borderLeft: "1.5px dashed rgba(244,246,255,0.55)",
+                      },
+                    }),
+                    h("span", {
+                      "aria-hidden": true,
+                      style: {
+                        position: "absolute",
                         top: "50%",
                         left: pos(o.automation) + "%",
                         transform: "translate(-50%,-50%)",
@@ -3235,7 +3270,7 @@
               lineHeight: 1.5,
             },
           },
-          'Reading this chart: the further right a role sits, the more of its Claude conversations are outright hand-offs ("write this for me") rather than working sessions ("let\'s refine this together"). Bigger dots = the role accounts for more of Claude\'s total global usage.',
+          'Dashed line: all Claude use, ' + fmt(GLOBAL.automation) + '%. The further right a role sits, the more of its conversations are hand-offs ("write this for me") rather than working sessions ("let\'s refine this together"). Bigger dots = the role accounts for more of Claude\'s total global usage.',
         ),
       ),
       /* selected-role detail cards */
@@ -3243,7 +3278,9 @@
         h(
           "div",
           {
+            id: "role-detail",
             style: {
+              scrollMarginTop: 110,
               display: "grid",
               gridTemplateColumns: "repeat(auto-fit,minmax(260px,1fr))",
               gap: 12,
@@ -3455,7 +3492,7 @@
   }
 
   /* =========================================================================
-   * OutputSection: what marketers actually make with Claude
+   * OutputSection: what marketing work looks like in Claude
    * (No feedback items targeted this section; reconstructed faithfully.)
    * ======================================================================== */
   function OutputSection(props) {
@@ -3487,7 +3524,7 @@
               lineHeight: 1.15,
             },
           },
-          "What marketers actually make with Claude",
+          "What marketing work looks like in Claude",
         ),
         h(
           "p",
@@ -3718,6 +3755,7 @@
    * MarketProfileSection: per-market drilldown vs global benchmark
    * ======================================================================== */
   function MarketProfileSection(props) {
+    var narrowProfile = useIsNarrow(700);
     var selId = props.selected,
       setSelected = props.setSelected;
     var m =
@@ -3934,7 +3972,14 @@
               ? "Marketing profile: head to head"
               : "Marketing profile vs global",
           ),
-          null,
+          cm &&
+            h(
+              "div",
+              { style: { display: "flex", gap: 16, flexWrap: "wrap", fontSize: 13, color: C.ink } },
+              h("span", { style: { display: "inline-flex", alignItems: "center", gap: 7 } },
+                h("i", { style: { width: 18, height: 8, borderRadius: 4, background: CLUSTER_COLOR[cl] } }), m.name),
+              h("span", { style: { display: "inline-flex", alignItems: "center", gap: 7 } },
+                h("i", { style: { width: 18, height: 8, borderRadius: 4, boxSizing: "border-box", border: "2px solid " + CLUSTER_COLOR[ccl] } }), cm.name)),
         ),
         h(
           "div",
@@ -3957,7 +4002,7 @@
                 key: a.k,
                 style: {
                   display: "grid",
-                  gridTemplateColumns: "min(220px, 34%) minmax(0,1fr) min(112px, 26%)",
+                  gridTemplateColumns: "min(220px, 32%) minmax(0,1fr) max-content",
                   gap: 12,
                   alignItems: "center",
                 },
@@ -4024,9 +4069,11 @@
                     fontSize: 12,
                     color: C.muted,
                     textAlign: "right",
+                    whiteSpace: "nowrap",
+                    minWidth: "6.2em",
                   },
                 },
-                a.v == null ? "not published" : fmt(a.v) + "%" + xg(a.v),
+                a.v == null ? (narrowProfile ? "n/p" : "not published") : fmt(a.v) + "%" + (narrowProfile ? "" : xg(a.v)),
                 cm &&
                   h(
                     "span",
@@ -4037,7 +4084,7 @@
                         opacity: 0.9,
                       },
                     },
-                    a.c == null ? "n/p" : fmt(a.c) + "%" + xg(a.c),
+                    a.c == null ? "n/p" : fmt(a.c) + "%" + (narrowProfile ? "" : xg(a.c)),
                   ),
               ),
             );
@@ -4211,6 +4258,7 @@
       setMarketState = marketPair[1];
     React.useEffect(function () {
       var onHash = function () {
+        if (TAB_IDS.indexOf(window.location.hash.replace("#", "").split("/")[0]) < 0 && window.location.hash) return;
         var st = readHash();
         setTabState(st.tab);
         if (st.market) setMarketState(st.market);
@@ -4220,6 +4268,10 @@
         window.removeEventListener("hashchange", onHash);
       };
     }, []);
+    React.useEffect(function () {
+      var bar = document.querySelector(".apac-tabs"), on = bar && bar.querySelector('[aria-current="true"]');
+      if (on) bar.scrollLeft = on.offsetLeft - bar.offsetLeft - (bar.clientWidth - on.offsetWidth) / 2;
+    }, [tab]);
     var setTab = function (t) {
       var next = t === "markets" ? "markets/" + market : t;
       if (window.location.hash !== "#" + next) window.location.hash = next;
@@ -4258,11 +4310,12 @@
       h(
         "style",
         null,
-        "@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');" +
-          "* { box-sizing: border-box; }" +
+        "* { box-sizing: border-box; }" +
           "button:focus-visible { outline: 2px solid " +
           C.ultra +
           "; outline-offset: 3px; border-radius: 6px; }" +
+          "@media (max-width: 700px) { .apac-head > div:last-child { padding: 8px 0 8px !important; gap: 8px !important; } .apac-title { padding: 0 20px; } .apac-title > :first-child { display: none; } .apac-title h1 { font-size: 16px !important; } .apac-tabs { flex-wrap: nowrap !important; overflow-x: auto; width: 100%; padding: 2px 40px 4px 20px; scrollbar-width: none; -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent 0, #000 20px, #000 calc(100% - 36px), transparent); } .apac-tabs::-webkit-scrollbar { display: none; } .apac-tabs button { flex: none; min-height: 40px; } }" +
+          "button { font-family: inherit; }" +
           ".role-row { background: transparent; }" +
           ".role-row:hover { background: " +
           C.faint +
@@ -4273,6 +4326,7 @@
       h(
         "header",
         {
+          className: "apac-head",
           style: {
             position: "sticky",
             top: 0,
@@ -4305,16 +4359,17 @@
           },
           h(
             "div",
-            null,
+            { className: "apac-title" },
             h(
               Eyebrow,
               { color: C.ultra },
               "Anthropic Economic Index \u00B7 October 2026 data",
             ),
             h(
-              "div",
+              "h1",
               {
                 style: {
+                  margin: 0,
                   fontFamily: "'Space Grotesk', sans-serif",
                   fontWeight: 700,
                   fontSize: 19,
@@ -4332,6 +4387,7 @@
           h(
             "nav",
             {
+              className: "apac-tabs",
               style: { display: "flex", gap: 6, flexWrap: "wrap" },
               "aria-label": "Dashboard sections",
             },
@@ -4340,6 +4396,7 @@
                 "button",
                 {
                   key: s.id,
+                  "aria-current": tab === s.id ? "true" : undefined,
                   onClick: function () {
                     setTab(s.id);
                   },
@@ -4366,6 +4423,7 @@
       h(
         "main",
         {
+          id: "dash-main",
           style: {
             maxWidth: 1140,
             margin: "0 auto",
@@ -4396,7 +4454,11 @@
             },
           },
           h("b", { style: { color: C.ink } }, "Read this carefully:"),
-          " data covers Claude.ai chat & Cowork (Free/Pro/Max) only, not enterprise API usage or other AI tools. Occupation and topic labels are inferred from conversation content, not verified job titles. Time-saved figures are model estimates. Coverage: 18 APAC markets published (no China or Hong Kong data); some cells for Cambodia, Mongolia, Nepal and Sri Lanka fall below publication thresholds. Comparisons are October vs May 2026; the “What changed” tab shows every month in between. In October Anthropic began sampling chat and Cowork together, so a jump seen only in October may partly reflect that. Source: Anthropic Economic Index, release 2026-10 (v1.0, December 2026), CC-BY.",
+          " data covers Claude.ai chat & Cowork (Free/Pro/Max) only, not enterprise API usage or other AI tools. Occupation and topic labels are inferred from conversation content, not verified job titles. Time-saved figures are model estimates. Coverage: 18 APAC markets published (no China or Hong Kong data); some cells for Cambodia, Mongolia, Nepal and Sri Lanka fall below publication thresholds. Comparisons are October vs May 2026; the “What changed” tab shows every month in between. In October Anthropic began sampling chat and Cowork together, so a jump seen only in October may partly reflect that. Source: Anthropic Economic Index, release 2026-10 (v1.0, December 2026), CC-BY. ",
+          h("a", { href: "data.csv", download: "apac-ai-marketing.csv", style: { color: C.ultra } }, "Download the data (CSV)"),
+          ". Built by ",
+          h("a", { href: "/", style: { color: C.ultra } }, "Stef With"),
+          ".",
         ),
       ),
     );

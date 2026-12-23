@@ -13,7 +13,7 @@ const MONO = "'JetBrains Mono', ui-monospace, monospace";
 const SANS = "'Space Grotesk', system-ui, sans-serif";
 
 /* Region colours are used for region only. The execution/strategy ratio has its
-   own diverging scale (cyan = strategy-led, violet = execution-led). */
+   own diverging scale (dark = more planning, light = closest to balance). */
 const C = {
   western:'#7c95ff', nordic:'#3ee0b0', southern:'#f5b545', eastern:'#ff6fa8',
   cyan:'#38e8ff', violet:'#c15bff', ink:'#f4f6ff', inkSoft:'#9aa2bf',
@@ -40,10 +40,11 @@ function AdoptionBoard(){
 const G = AEI_DATA.meta.global || { auto:48.62, aug:51.38 };
 const BY_NAME = D.slice().sort(function(a,b){ return a.name.localeCompare(b.name); });
 
-/* one diverging scale for the content-to-strategy ratio, shared by map + bars */
-const RATIO_DOMAIN = [0.27, 1, 1.25];
+/* one scale for the content-to-planning ratio, shared by map + bars. Fitted to where the
+   markets are (0.33 to 0.93), light = closest to balance. Violet only appears above 1.0,
+   if a market ever makes more than it plans. */
 const ratioColor = (typeof d3 !== 'undefined')
-  ? d3.scaleDiverging(d3.interpolateRgbBasis([C.cyan, '#8a90a8', C.violet])).domain(RATIO_DOMAIN)
+  ? d3.scaleLinear().domain([0.33, 0.6, 0.93, 1, 1.25]).range(['#14566d', '#1f9dbb', '#d3f7ff', '#eef0ff', C.violet]).interpolate(d3.interpolateRgb).clamp(true)
   : function(v){ return v >= 1 ? C.violet : C.cyan; };
 
 function isNarrow(){ return window.matchMedia && window.matchMedia('(max-width: 640px)').matches; }
@@ -78,10 +79,10 @@ function regionLegend(title){
 
 function ratioLegend(){
   return h('div', { className:'ratiolegend', 'aria-hidden':true },
-    h('span', null, 'Strategy-led'),
+    h('span', null, 'More planning'),
     h('span', { className:'ratiobar' }),
-    h('span', null, 'Execution-led'),
-    h('span', { className:'ratiomid' }, '1.0 = balanced'));
+    h('span', null, 'Closest to balance'),
+    h('span', { className:'ratiomid' }, '0.33× to 0.93×'));
 }
 
 // ===== 1. Marketing content output =====
@@ -90,10 +91,10 @@ function ContentSection(){
   const max = Math.ceil(rows[0].content);
   return h('section', { className:'block', id:'content' },
     h('p', { className:'eyebrow' }, '01 · Marketing content output'),
-    h('h2', null, 'Where marketing content gets made'),
-    h('p', { className:'sub' }, 'Share of each market’s Claude conversations whose main output is marketing or social content. These are small slices of total usage, so the relative lean is what matters: Ukraine, Malta and Poland produce the most marketing content, the Nordics and Switzerland the least. The share fell in almost every market since May; Cyprus and Malta dropped the most.'),
+    h('h2', null, 'How much goes to marketing content'),
+    h('p', { className:'sub' }, 'Share of each market’s Claude conversations whose main output is marketing or social content. These are small slices of total usage, so the relative lean is what matters: Ukraine, Malta and Poland have the highest shares, the Nordics and Switzerland the lowest. A share isn\'t a volume: per person, Norway still makes more marketing content than Ukraine. The share fell in almost every market since May; Cyprus and Malta dropped the most.'),
     regionLegend('Bar colour = region'),
-    h('p', { className:'note' }, '▲ / ▼ = change in share vs May 2026, in percentage points'),
+    h('p', { className:'note' }, '▲ / ▼ = change in share vs May 2026, in percentage points. Iceland is missing: its figure is below the publication threshold.'),
     h('div', { className:'card' },
       h(ResponsiveContainer, { width:'100%', height:rows.length*28+30 },
         h(BarChart, { data:rows, layout:'vertical', margin:{ left:8, right:88, top:0, bottom:0 } },
@@ -239,7 +240,7 @@ function EuroMap(){
         h('div', { className:'mapdrows' },
           h('div', { className:'mapdrow' }, h('span', null, 'Marketing content'), h('b', null, country.content.toFixed(2)+'%')),
           h('div', { className:'mapdrow' }, h('span', null, 'Plan & strategy'), h('b', null, country.strategy.toFixed(2)+'%'))),
-        h('p', { className:'mapdnote' }, 'Tap or click any country. Luxembourg, Malta and Cyprus are the labelled dots.'))));
+        h('p', { className:'mapdnote' }, 'Tap or click any country. Luxembourg, Malta and Cyprus are the labelled dots. Grey = no data published.'))));
 }
 
 // ===== 2. Execution vs strategy =====
@@ -250,13 +251,13 @@ function RatioSection(){
   return h('section', { className:'block', id:'ratio' },
     h('p', { className:'eyebrow' }, '02 · Execution vs strategy'),
     h('h2', null, 'Making content, or planning it?'),
-    h('p', { className:'sub' }, 'The ratio of marketing-content output to strategy-and-planning output. Above 1.0, a market uses Claude more to make marketing content than to plan it; below 1.0, the reverse. Since May every market plans more than it makes: Ukraine and Croatia come closest to balance, while Norway, Finland and Denmark lean hardest to strategy, planning about three times more than they produce.'),
+    h('p', { className:'sub' }, 'The ratio of marketing-content output to strategy-and-planning output. Above 1.0, a market uses Claude more to make marketing content than to plan it; below 1.0, the reverse. Since May every market plans more than it makes: Ukraine and Croatia come closest to balance, while Norway, Finland and Denmark lean hardest to strategy, with about three times as much planning as content. The planning share itself is close to even across regions (3.6 to 4.0% on average), so the gap comes mostly from the share going to content.'),
     ratioLegend(),
     h('div', { className:'card', style:{ marginBottom:'1rem' } }, h(EuroMap)),
     h('div', { className:'card' },
       h('div', { className:'rankhead' },
-        h('span', { className:'legend-title' }, all ? 'All 33 markets' : 'Most execution-led and most strategy-led'),
-        h('button', { className:'textbtn', onClick:function(){ setAll(!all); }, 'aria-expanded':all }, all ? 'Show top and bottom 5' : 'Show all 33')),
+        h('span', { className:'legend-title' }, all ? 'All ' + rows.length + ' markets with data' : 'Closest to balance, and furthest from it'),
+        h('button', { className:'textbtn', onClick:function(){ setAll(!all); }, 'aria-expanded':all }, all ? 'Show top and bottom 5' : 'Show all ' + rows.length)),
       h('div', { className:'ratiorows', role:'list' },
         shown.map(function(r, i){
           if (!r) return h('div', { key:'gap', className:'ratiogap', 'aria-hidden':true }, '…');
@@ -298,7 +299,7 @@ function MixSection(){
   return h('section', { className:'block', id:'mix' },
     h('p', { className:'eyebrow' }, '03 · The marketing work mix'),
     h('h2', null, 'What AI-assisted marketing actually produces'),
-    h('p', { className:'sub' }, 'For any market, the breakdown of marketing-relevant output types. Pick a market, then optionally a second one to compare head-to-head. Across Europe, email is by far the largest marketing output, followed by planning and strategy; images and slides now outrank marketing copy.'),
+    h('p', { className:'sub' }, 'For any market, the breakdown of marketing-relevant output types. Pick a market, then optionally a second one to compare head-to-head. Across Europe, email is by far the largest marketing output, followed by planning and strategy; slides now sit just ahead of marketing copy, with images level.'),
     h('div', { className:'pickers pickers--cbx' },
       h(UI.Combobox, { label:'Market', value:sel, options:countryOptions(null), placeholder:'Search markets', onChange:setSel }),
       h(UI.Combobox, { label:'Compare with', value:cmpSel, placeholder:'Search markets',
@@ -326,7 +327,7 @@ function ScatterDot(props){
   const p = props.payload, cx = props.cx, cy = props.cy;
   if (cx == null || cy == null) return null;
   const lab = LABEL_CODES.indexOf(p.code) >= 0;
-  return h('g', null,
+  return h('g', { 'data-label':p.name + ': adoption ' + p.usage_index.toFixed(2) + '×, software development ' + p.software.toFixed(1) + '%' },
     h('circle', { cx:cx, cy:cy, r:7, fill:CLUST_COLOR[p.cluster], fillOpacity:.9, stroke:'#05060a', strokeWidth:1.5 }),
     lab ? h('text', { x:cx + 10, y:cy + 4, fontSize:11, fontFamily:MONO, fill:C.inkSoft }, p.code) : null);
 }
@@ -412,17 +413,17 @@ function Hero(){
   return h('div', { className:'hero' },
     h('p', { className:'eyebrow' }, 'Anthropic Economic Index · October 2026 · 33 markets'),
     h('h1', null, 'How ', h('span', { className:'grad' }, 'Europe'), ' markets with Claude'),
-    h('p', { className:'lede' }, 'Where AI-assisted marketing content gets made, whether teams use AI to execute or to plan, what that work looks like, and how adoption, coding and automation line up across thirty-three markets.'),
+    h('p', { className:'lede' }, 'How much of each market’s Claude use goes to marketing content, how that compares with planning, what the work looks like, and how adoption, coding and automation line up across thirty-three markets.'),
     h('div', { className:'statrow' },
-      stat(topC.content.toFixed(1)+'%', topC.name+' makes the most marketing content', '#content'),
-      stat(byRatio[byRatio.length-1].exec_ratio.toFixed(2)+'×', byRatio[byRatio.length-1].name+' is the most strategy-led', '#ratio'),
+      stat(topC.content.toFixed(1)+'%', 'of '+topC.name+'’s use goes to marketing content, Europe’s highest share', '#content'),
+      stat(byRatio[byRatio.length-1].exec_ratio.toFixed(2)+'×', 'as much marketing content as planning in '+byRatio[byRatio.length-1].name+', Europe’s lowest', '#ratio'),
       stat(topA.usage_index.toFixed(1)+'×', topA.name+' has the deepest adoption per person', '#adoption'),
       stat(bySw[0].software.toFixed(1)+'%', 'of '+bySw[0].name+'’s conversations are software development, Europe’s high', '#adoption')
     ));
 }
 
 function App(){
-  return h('div', { className:'wrap' },
+  return h('main', { className:'wrap', id:'dash-main' },
     h(Hero),
     h('div', { className:'block', id:'changes' }, h(Changes, AEI_CHANGES, h(AdoptionBoard))),
     h(ContentSection),
@@ -435,7 +436,7 @@ function App(){
         h('a', { href:'/writing/ai-marketing-europe/', className:'ctabtn' }, 'Read the three findings →'),
         h('a', { href:'/apac-ai-marketing-dash/', className:'ctabtn ctabtn--ghost' }, 'See the APAC view')),
       h('p', null, 'Source: ', h('a', { href:'https://www.anthropic.com/economic-index', target:'_blank', rel:'noopener' }, 'Anthropic Economic Index'), ', release 2026-10 (v1.0, December 2026), October 2026 data compared with May, CC BY 4.0. In October Anthropic began sampling chat and Cowork together, so a jump seen only in October may partly reflect that. All figures are shares of each market’s Claude.ai and Cowork conversations (Free, Pro and Max), across all 33 European markets in the dataset. Output and topic categories are inferred from conversation content. Adoption index = a market’s share of Claude usage divided by its share of working-age population (1.0 = parity). These figures describe observed Claude usage, not jobs or the labour market.'),
-      h('p', { style:{ marginTop:'.6rem' } }, 'Built by ', h('a', { href:'/' }, 'Stef With'), ' · stephanewith.com'))
+      h('p', { style:{ marginTop:'.6rem' } }, 'Built by ', h('a', { href:'/' }, 'Stef With'), ' · ', h('a', { href:'data.csv', download:'europe-ai-marketing.csv' }, 'Download the data (CSV)')))
   );
 }
 
